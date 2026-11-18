@@ -163,8 +163,13 @@
   color: var(--color-wine-dark);
 }
 
+.admin-table-scroll {
+  overflow-x: auto;
+}
+
 .admin-table {
   width: 100%;
+  min-width: 480px;
   border-collapse: collapse;
   background: #fff;
   border-radius: var(--radius-soft);

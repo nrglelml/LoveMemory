@@ -37,8 +37,13 @@ a:hover {
   color: var(--color-wine-dark);
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem var(--color-cream), 0 0 0 0.25rem var(--color-powder-pink);
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-powder-pink);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

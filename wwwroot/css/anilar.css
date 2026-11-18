@@ -8,13 +8,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
   margin-bottom: 1.25rem;
 }
 
 .memories-header h1 {
   font-size: clamp(1.8rem, 5vw, 2.6rem);
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .memories-logout-form {

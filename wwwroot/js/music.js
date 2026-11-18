@@ -117,7 +117,7 @@
         }
 
         if (playlist.length === 0) {
-            baslikAlani.textContent = 'Henüz şarkı yok';
+            baslikAlani.textContent = 'Henüz şarkı yok 🎵';
             playlistKutu.innerHTML = '<p class="memories-placeholder">Çalma listesi yakında…</p>';
             return;
         }

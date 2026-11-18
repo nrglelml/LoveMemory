@@ -1,0 +1,31 @@
+.hata-sayfasi {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.25rem;
+  gap: 0.75rem;
+}
+
+.hata-istek-id {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.hata-anasayfa-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  background-color: var(--color-wine);
+  color: #fff;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.hata-anasayfa-link:hover {
+  background-color: var(--color-wine-dark);
+  color: #fff;
+}
