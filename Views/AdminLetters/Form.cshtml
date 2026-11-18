@@ -1,0 +1,29 @@
+@model LoveMemory.Models.LetterFormViewModel
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Yeni Mektup" : "Mektubu Düzenle";
+    Layout = "_AdminLayout";
+    var postUrl = Model.Id == 0 ? "/admin/mektuplar/yeni" : $"/admin/mektuplar/{Model.Id}/duzenle";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form method="post" action="@postUrl" class="admin-form">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <label asp-for="Title">Başlık</label>
+    <input asp-for="Title" required />
+
+    <label asp-for="Content">İçerik</label>
+    <textarea asp-for="Content" rows="10" required></textarea>
+
+    <label asp-for="OpenDate">Açılış tarihi ve saati</label>
+    <input asp-for="OpenDate" type="datetime-local" required />
+
+    <label asp-for="SpecialDateId">Özel gün (opsiyonel)</label>
+    <select asp-for="SpecialDateId" asp-items="ViewBag.SpecialDates as SelectList">
+        <option value="">Bağlı değil</option>
+    </select>
+
+    <button type="submit" class="admin-btn">Kaydet</button>
+</form>

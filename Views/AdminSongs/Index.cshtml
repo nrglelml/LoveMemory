@@ -1,0 +1,45 @@
+@model List<LoveMemory.Models.Song>
+@{
+    ViewData["Title"] = "Şarkılar";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-header-row">
+    <h1>Şarkılar</h1>
+    <a class="admin-btn" href="/admin/sarkilar/yeni">+ Şarkı Ekle</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="admin-empty">Henüz şarkı eklenmedi.</p>
+}
+else
+{
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Ad</th>
+                <th>Sanatçı</th>
+                <th>Sıra</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var song in Model)
+            {
+                <tr>
+                    <td>@song.Title</td>
+                    <td>@song.Artist</td>
+                    <td>@song.SortOrder</td>
+                    <td class="admin-table-actions">
+                        <a href="/admin/sarkilar/@song.Id/duzenle">Düzenle</a>
+                        <form method="post" action="/admin/sarkilar/@song.Id/sil" onsubmit="return confirm('Bu şarkıyı silmek istediğine emin misin?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="admin-link-button">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

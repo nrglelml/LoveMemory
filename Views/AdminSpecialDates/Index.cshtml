@@ -1,0 +1,45 @@
+@model List<LoveMemory.Models.SpecialDate>
+@{
+    ViewData["Title"] = "Özel Günler";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-header-row">
+    <h1>Özel Günler</h1>
+    <a class="admin-btn" href="/admin/ozel-gunler/yeni">+ Yeni Özel Gün</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="admin-empty">Henüz özel gün eklenmedi.</p>
+}
+else
+{
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Ad</th>
+                <th>Tarih</th>
+                <th>Her yıl tekrar eder mi?</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var specialDate in Model)
+            {
+                <tr>
+                    <td>@specialDate.Emoji @specialDate.Name</td>
+                    <td>@specialDate.Date.ToString("dd.MM.yyyy")</td>
+                    <td>@(specialDate.RepeatsYearly ? "Evet" : "Hayır")</td>
+                    <td class="admin-table-actions">
+                        <a href="/admin/ozel-gunler/@specialDate.Id/duzenle">Düzenle</a>
+                        <form method="post" action="/admin/ozel-gunler/@specialDate.Id/sil" onsubmit="return confirm('Bu özel günü silmek istediğine emin misin?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="admin-link-button">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

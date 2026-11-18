@@ -1,0 +1,29 @@
+@model LoveMemory.Models.SpecialDateFormViewModel
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Yeni Özel Gün" : "Özel Günü Düzenle";
+    Layout = "_AdminLayout";
+    var postUrl = Model.Id == 0 ? "/admin/ozel-gunler/yeni" : $"/admin/ozel-gunler/{Model.Id}/duzenle";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form method="post" action="@postUrl" class="admin-form">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <label asp-for="Name">Ad</label>
+    <input asp-for="Name" required />
+
+    <label asp-for="Date">Tarih</label>
+    <input asp-for="Date" type="date" required />
+
+    <div class="admin-checkbox-row">
+        <input asp-for="RepeatsYearly" />
+        <label asp-for="RepeatsYearly" style="margin:0;">Her yıl tekrar eder</label>
+    </div>
+
+    <label asp-for="Emoji">Emoji (opsiyonel)</label>
+    <input asp-for="Emoji" maxlength="4" placeholder="🎂" />
+
+    <button type="submit" class="admin-btn">Kaydet</button>
+</form>

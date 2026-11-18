@@ -1,0 +1,32 @@
+@model LoveMemory.Models.PhotoEditViewModel
+@{
+    ViewData["Title"] = "Fotoğrafı Düzenle";
+    Layout = "_AdminLayout";
+}
+
+<h1>Fotoğrafı Düzenle</h1>
+
+<img class="admin-thumb" style="width:160px;height:160px;margin-bottom:1rem;" src="/medya/fotograf/@Model.Id" alt="" />
+
+<form method="post" action="/admin/fotograflar/@Model.Id/duzenle" class="admin-form">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <label asp-for="PlaceId">Yer (opsiyonel)</label>
+    <select asp-for="PlaceId" asp-items="ViewBag.Places as SelectList">
+        <option value="">Genel galeri</option>
+    </select>
+
+    <label asp-for="Caption">Açıklama</label>
+    <input asp-for="Caption" />
+
+    <div class="admin-checkbox-row">
+        <input asp-for="IsPublic" />
+        <label asp-for="IsPublic" style="margin:0;">Ana sayfadaki genel galeride göster</label>
+    </div>
+
+    <label asp-for="SortOrder">Sıra</label>
+    <input asp-for="SortOrder" type="number" />
+
+    <button type="submit" class="admin-btn">Kaydet</button>
+</form>

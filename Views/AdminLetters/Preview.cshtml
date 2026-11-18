@@ -1,0 +1,19 @@
+@model LoveMemory.Models.Letter
+@{
+    ViewData["Title"] = "Mektup Önizleme";
+    Layout = "_AdminLayout";
+}
+
+<h1>Önizleme: @Model.Title</h1>
+<p style="color:var(--color-text-muted);">
+    Bu önizleme, kilitli olsa bile mektubun içeriğini sana gösterir. Misafir, açılış tarihi
+    (@Model.OpenDate.ToString("dd.MM.yyyy HH:mm")) gelmeden içeriği göremez.
+</p>
+
+<div class="admin-form" style="white-space: pre-wrap;">
+    @Model.Content
+</div>
+
+<p style="margin-top:1rem;">
+    <a href="/admin/mektuplar/@Model.Id/duzenle">Düzenle</a>
+</p>

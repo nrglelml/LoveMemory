@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    <header class="admin-nav">
+        <a class="admin-nav-brand" href="/admin">Admin Paneli</a>
+        <nav class="admin-nav-links">
+            <a href="/admin/yerler">Yerler</a>
+            <a href="/admin/fotograflar">Fotoğraflar</a>
+            <a href="/admin/sarkilar">Şarkılar</a>
+            <a href="/admin/mektuplar">Mektuplar</a>
+            <a href="/admin/ozel-gunler">Özel Günler</a>
+            <a href="/admin/ayarlar">Ayarlar</a>
+        </nav>
+        <form method="post" action="/cikis" class="admin-logout-form">
+            @Html.AntiForgeryToken()
+            <button type="submit">Çıkış</button>
+        </form>
+    </header>
+    <main class="admin-main">
+        @if (TempData["Basari"] is string basariMesaji)
+        {
+            <div class="admin-flash admin-flash-success">@basariMesaji</div>
+        }
+        @if (TempData["Hata"] is string hataMesaji)
+        {
+            <div class="admin-flash admin-flash-error">@hataMesaji</div>
+        }
+        @RenderBody()
+    </main>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

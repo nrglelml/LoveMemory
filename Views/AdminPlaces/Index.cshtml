@@ -1,0 +1,45 @@
+@model List<LoveMemory.Models.Place>
+@{
+    ViewData["Title"] = "Yerler";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-header-row">
+    <h1>Yerler</h1>
+    <a class="admin-btn" href="/admin/yerler/yeni">+ Yeni Yer</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="admin-empty">Henüz bir yer eklenmedi.</p>
+}
+else
+{
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Ad</th>
+                <th>Ziyaret Tarihi</th>
+                <th>Fotoğraf</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var place in Model)
+            {
+                <tr>
+                    <td>@place.Emoji @place.Name</td>
+                    <td>@(place.VisitDate?.ToString("dd.MM.yyyy") ?? "-")</td>
+                    <td>@place.Photos.Count</td>
+                    <td class="admin-table-actions">
+                        <a href="/admin/yerler/@place.Id/duzenle">Düzenle</a>
+                        <form method="post" action="/admin/yerler/@place.Id/sil" onsubmit="return confirm('Bu yeri silmek istediğine emin misin? Bağlı fotoğraflar da silinecek.');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="admin-link-button">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

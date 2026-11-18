@@ -1,0 +1,50 @@
+@model List<LoveMemory.Models.Letter>
+@{
+    ViewData["Title"] = "Mektuplar";
+    Layout = "_AdminLayout";
+    var simdi = (DateTime)ViewBag.Now;
+}
+
+<div class="admin-header-row">
+    <h1>Mektuplar</h1>
+    <a class="admin-btn" href="/admin/mektuplar/yeni">+ Yeni Mektup</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="admin-empty">Henüz mektup yok, ama yakında… 💌</p>
+}
+else
+{
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Başlık</th>
+                <th>Açılış Tarihi</th>
+                <th>Özel Gün</th>
+                <th>Durum</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var letter in Model)
+            {
+                var acik = letter.OpenDate <= simdi;
+                <tr>
+                    <td>@letter.Title</td>
+                    <td>@letter.OpenDate.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@(letter.SpecialDate?.Name ?? "-")</td>
+                    <td>@(acik ? "Açık 💌" : "🔒 Kilitli")</td>
+                    <td class="admin-table-actions">
+                        <a href="/admin/mektuplar/@letter.Id/onizleme">Önizle</a>
+                        <a href="/admin/mektuplar/@letter.Id/duzenle">Düzenle</a>
+                        <form method="post" action="/admin/mektuplar/@letter.Id/sil" onsubmit="return confirm('Bu mektubu silmek istediğine emin misin?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="admin-link-button">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

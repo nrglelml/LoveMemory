@@ -50,3 +50,247 @@
   color: var(--color-wine-dark);
   font-weight: 600;
 }
+
+/* Admin kabuğu */
+
+.admin-body {
+  margin: 0;
+  background-color: var(--color-cream);
+}
+
+.admin-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  background: #fff;
+  padding: 0.75rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.admin-nav-brand {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: var(--color-wine);
+  text-decoration: none;
+}
+
+.admin-nav-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.admin-nav-links a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.admin-nav-links a:hover {
+  color: var(--color-wine);
+}
+
+.admin-logout-form button {
+  border: none;
+  background: none;
+  color: var(--color-wine);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.admin-flash {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.admin-flash-success {
+  background-color: #e6f4ea;
+  color: #1e6b36;
+}
+
+.admin-flash-error {
+  background-color: #fbe4e8;
+  color: var(--color-wine-dark);
+}
+
+.admin-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.admin-empty {
+  color: var(--color-text-muted);
+  padding: 1.5rem;
+  text-align: center;
+  background: #fff;
+  border-radius: var(--radius-soft);
+}
+
+.admin-btn {
+  display: inline-block;
+  background-color: var(--color-wine);
+  color: #fff;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+.admin-btn:hover {
+  background-color: var(--color-wine-dark);
+  color: #fff;
+}
+
+.admin-btn-secondary {
+  background-color: var(--color-powder-pink);
+  color: var(--color-wine-dark);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: var(--radius-soft);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.admin-table th, .admin-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-powder-pink);
+}
+
+.admin-table th {
+  background-color: var(--color-powder-pink);
+  color: var(--color-wine-dark);
+}
+
+.admin-table-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.admin-link-button {
+  border: none;
+  background: none;
+  color: var(--color-wine-dark);
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: var(--font-body);
+  padding: 0;
+}
+
+.admin-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: var(--radius-soft);
+  box-shadow: var(--shadow-soft);
+  max-width: 560px;
+}
+
+.admin-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+.admin-form input,
+.admin-form textarea,
+.admin-form select {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-powder-pink);
+  border-radius: 0.5rem;
+  font-family: var(--font-body);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-form-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.admin-form-row > div {
+  flex: 1;
+}
+
+.admin-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.admin-checkbox-row input {
+  width: auto;
+}
+
+.admin-map {
+  height: 320px;
+  border-radius: var(--radius-soft);
+  margin: 0.5rem 0;
+}
+
+.admin-search-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.admin-search-row input {
+  flex: 1;
+}
+
+.admin-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.admin-search-result-item {
+  text-align: left;
+  background: var(--color-cream);
+  border: 1px solid var(--color-powder-pink);
+  border-radius: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.admin-search-result-item:hover {
+  background: var(--color-powder-pink);
+}
+
+.admin-error-text {
+  color: var(--color-wine-dark);
+  font-weight: 600;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,31 @@
+@model LoveMemory.Models.SongUploadViewModel
+@{
+    ViewData["Title"] = "Şarkı Ekle";
+    Layout = "_AdminLayout";
+}
+
+<h1>Şarkı Ekle</h1>
+
+<form method="post" action="/admin/sarkilar/yeni" enctype="multipart/form-data" class="admin-form">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" class="admin-error-text"></div>
+
+    <label for="file">Şarkı dosyası</label>
+    <input type="file" id="file" name="File" accept=".mp3,.m4a,.ogg" required />
+
+    <label asp-for="Title">Şarkı adı</label>
+    <input asp-for="Title" required />
+
+    <label asp-for="Artist">Sanatçı</label>
+    <input asp-for="Artist" required />
+
+    <label asp-for="Note">Not (opsiyonel, "bu şarkı neden bizim?")</label>
+    <textarea asp-for="Note" rows="3"></textarea>
+
+    <button type="submit" class="admin-btn">Yükle</button>
+</form>
+
+<p style="font-size:0.85rem;color:var(--color-text-muted);margin-top:0.5rem;">
+    İzin verilen türler: mp3, m4a, ogg. En fazla 20 MB.
+</p>

@@ -1,0 +1,46 @@
+@model LoveMemory.Models.SettingsViewModel
+@{
+    ViewData["Title"] = "Ayarlar";
+    Layout = "_AdminLayout";
+}
+
+<h1>Ayarlar</h1>
+
+<h2>Genel</h2>
+<form method="post" action="/admin/ayarlar/genel" class="admin-form">
+    @Html.AntiForgeryToken()
+
+    <label asp-for="SiteTitle">Site başlığı</label>
+    <input asp-for="SiteTitle" required />
+
+    <label asp-for="CoupleNames">İsimler</label>
+    <input asp-for="CoupleNames" placeholder="Ayşe & Mehmet" />
+
+    <label asp-for="RelationshipStartDate">İlişki başlangıç tarihi</label>
+    <input asp-for="RelationshipStartDate" type="date" required />
+
+    <button type="submit" class="admin-btn">Kaydet</button>
+</form>
+
+<h2>PIN Değiştir</h2>
+<form method="post" action="/admin/ayarlar/pin" class="admin-form">
+    @Html.AntiForgeryToken()
+
+    <label for="NewPin">Yeni PIN (4 haneli)</label>
+    <input type="text" id="NewPin" name="NewPin" maxlength="4" pattern="\d{4}" inputmode="numeric" required />
+
+    <button type="submit" class="admin-btn">PIN'i Güncelle</button>
+</form>
+
+<h2>Admin Şifresini Değiştir</h2>
+<form method="post" action="/admin/ayarlar/sifre" class="admin-form">
+    @Html.AntiForgeryToken()
+
+    <label for="CurrentPassword">Mevcut şifre</label>
+    <input type="password" id="CurrentPassword" name="CurrentPassword" autocomplete="current-password" required />
+
+    <label for="NewPassword">Yeni şifre</label>
+    <input type="password" id="NewPassword" name="NewPassword" autocomplete="new-password" minlength="8" required />
+
+    <button type="submit" class="admin-btn">Şifreyi Güncelle</button>
+</form>

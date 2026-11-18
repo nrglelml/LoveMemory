@@ -1,0 +1,128 @@
+@model LoveMemory.Models.PlaceFormViewModel
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Yeni Yer" : "Yeri Düzenle";
+    Layout = "_AdminLayout";
+    var postUrl = Model.Id == 0 ? "/admin/yerler/yeni" : $"/admin/yerler/{Model.Id}/duzenle";
+    var haritaVarMi = Model.Latitude != 0 || Model.Longitude != 0;
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form method="post" action="@postUrl" class="admin-form">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <label asp-for="Name">Ad</label>
+    <input asp-for="Name" required />
+    <span asp-validation-for="Name" class="admin-error-text"></span>
+
+    <label for="aramaKutusu">Haritada ara</label>
+    <div class="admin-search-row">
+        <input type="text" id="aramaKutusu" placeholder="Adres veya yer adı yaz…" />
+        <button type="button" id="aramaButon" class="admin-btn admin-btn-secondary">Ara</button>
+    </div>
+    <div id="aramaSonuclari" class="admin-search-results"></div>
+
+    <div id="yerHarita" class="admin-map"></div>
+    <p style="font-size:0.85rem;color:var(--color-text-muted);">Haritaya tıklayarak da konum seçebilirsin.</p>
+
+    <div class="admin-form-row">
+        <div>
+            <label for="enlemInput">Enlem</label>
+            <input type="number" step="any" name="Latitude" id="enlemInput" value="@Model.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture)" readonly required />
+        </div>
+        <div>
+            <label for="boylamInput">Boylam</label>
+            <input type="number" step="any" name="Longitude" id="boylamInput" value="@Model.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture)" readonly required />
+        </div>
+    </div>
+
+    <label asp-for="VisitDate">Ziyaret tarihi</label>
+    <input asp-for="VisitDate" type="date" />
+
+    <label asp-for="Emoji">Emoji (opsiyonel)</label>
+    <input asp-for="Emoji" maxlength="4" placeholder="💕" />
+
+    <label asp-for="Note">Not</label>
+    <textarea asp-for="Note" rows="4"></textarea>
+
+    <button type="submit" class="admin-btn">Kaydet</button>
+</form>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+@section Scripts {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const baslangicEnlem = @Model.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        const baslangicBoylam = @Model.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        const haritaBaslangicVarMi = @(haritaVarMi ? "true" : "false");
+
+        const map = L.map('yerHarita').setView(
+            haritaBaslangicVarMi ? [baslangicEnlem, baslangicBoylam] : [41.0082, 28.9784],
+            haritaBaslangicVarMi ? 13 : 6
+        );
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap katkıda bulunanlar'
+        }).addTo(map);
+
+        let marker = haritaBaslangicVarMi
+            ? L.marker([baslangicEnlem, baslangicBoylam]).addTo(map)
+            : null;
+
+        const enlemInput = document.getElementById('enlemInput');
+        const boylamInput = document.getElementById('boylamInput');
+
+        function konumSec(lat, lng) {
+            enlemInput.value = lat;
+            boylamInput.value = lng;
+            if (marker) {
+                marker.setLatLng([lat, lng]);
+            } else {
+                marker = L.marker([lat, lng]).addTo(map);
+            }
+        }
+
+        map.on('click', (e) => {
+            konumSec(e.latlng.lat, e.latlng.lng);
+        });
+
+        document.getElementById('aramaButon').addEventListener('click', async () => {
+            const q = document.getElementById('aramaKutusu').value.trim();
+            if (!q) {
+                return;
+            }
+
+            const sonucKutusu = document.getElementById('aramaSonuclari');
+            sonucKutusu.innerHTML = 'Aranıyor…';
+
+            try {
+                const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}`);
+                const sonuclar = await res.json();
+
+                if (!sonuclar.length) {
+                    sonucKutusu.innerHTML = 'Sonuç bulunamadı.';
+                    return;
+                }
+
+                sonucKutusu.innerHTML = '';
+                sonuclar.slice(0, 5).forEach((sonuc) => {
+                    const item = document.createElement('button');
+                    item.type = 'button';
+                    item.className = 'admin-search-result-item';
+                    item.textContent = sonuc.display_name;
+                    item.addEventListener('click', () => {
+                        const lat = parseFloat(sonuc.lat);
+                        const lng = parseFloat(sonuc.lon);
+                        map.setView([lat, lng], 15);
+                        konumSec(lat, lng);
+                        sonucKutusu.innerHTML = '';
+                    });
+                    sonucKutusu.appendChild(item);
+                });
+            } catch {
+                sonucKutusu.innerHTML = 'Arama sırasında bir hata oluştu.';
+            }
+        });
+    </script>
+}

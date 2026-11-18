@@ -1,0 +1,26 @@
+@model LoveMemory.Models.SongEditViewModel
+@{
+    ViewData["Title"] = "Şarkıyı Düzenle";
+    Layout = "_AdminLayout";
+}
+
+<h1>Şarkıyı Düzenle</h1>
+
+<form method="post" action="/admin/sarkilar/@Model.Id/duzenle" class="admin-form">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <label asp-for="Title">Şarkı adı</label>
+    <input asp-for="Title" required />
+
+    <label asp-for="Artist">Sanatçı</label>
+    <input asp-for="Artist" required />
+
+    <label asp-for="Note">Not</label>
+    <textarea asp-for="Note" rows="3"></textarea>
+
+    <label asp-for="SortOrder">Sıra</label>
+    <input asp-for="SortOrder" type="number" />
+
+    <button type="submit" class="admin-btn">Kaydet</button>
+</form>

@@ -1,0 +1,35 @@
+@model LoveMemory.Models.PhotoUploadViewModel
+@{
+    ViewData["Title"] = "Fotoğraf Yükle";
+    Layout = "_AdminLayout";
+}
+
+<h1>Fotoğraf Yükle</h1>
+
+<form method="post" action="/admin/fotograflar/yeni" enctype="multipart/form-data" class="admin-form">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" class="admin-error-text"></div>
+
+    <label for="files">Fotoğraflar (birden fazla seçebilirsin)</label>
+    <input type="file" id="files" name="Files" multiple accept=".jpg,.jpeg,.png,.webp,.gif" required />
+
+    <label asp-for="PlaceId">Yer (opsiyonel)</label>
+    <select asp-for="PlaceId" asp-items="ViewBag.Places as SelectList">
+        <option value="">Genel galeri</option>
+    </select>
+
+    <label asp-for="Caption">Açıklama (tüm seçilen fotoğraflara uygulanır, opsiyonel)</label>
+    <input asp-for="Caption" />
+
+    <div class="admin-checkbox-row">
+        <input asp-for="IsPublic" />
+        <label asp-for="IsPublic" style="margin:0;">Ana sayfadaki genel galeride göster</label>
+    </div>
+
+    <button type="submit" class="admin-btn">Yükle</button>
+</form>
+
+<p style="font-size:0.85rem;color:var(--color-text-muted);margin-top:0.5rem;">
+    İzin verilen türler: jpg, png, webp, gif. Fotoğraf başına en fazla 10 MB.
+</p>
