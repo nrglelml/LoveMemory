@@ -1,0 +1,50 @@
+:root {
+  --color-powder-pink: #f7d6e0;
+  --color-cream: #fff8f0;
+  --color-wine: #8a2846;
+  --color-wine-dark: #5c1830;
+  --color-text: #4a2c35;
+  --color-text-muted: #8a6a73;
+  --radius-soft: 1rem;
+  --shadow-soft: 0 8px 24px rgba(138, 40, 70, 0.12);
+
+  --font-heading: "Dancing Script", cursive;
+  --font-body: "Nunito", sans-serif;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-cream);
+  margin: 0;
+  min-height: 100%;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-wine);
+}
+
+a {
+  color: var(--color-wine);
+}
+
+a:hover {
+  color: var(--color-wine-dark);
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem var(--color-cream), 0 0 0 0.25rem var(--color-powder-pink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

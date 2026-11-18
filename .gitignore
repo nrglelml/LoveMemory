@@ -1,0 +1,16 @@
+## .NET
+bin/
+obj/
+
+## Uploads (private media, never committed)
+App_Data/uploads/
+
+## Visual Studio
+.vs/
+*.user
+
+## User secrets / local config
+appsettings.*.local.json
+
+## Claude Code local settings
+.claude/settings.local.json
