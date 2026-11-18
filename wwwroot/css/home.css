@@ -1,0 +1,126 @@
+.home-hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(160deg, var(--color-powder-pink), var(--color-cream));
+  overflow: hidden;
+}
+
+.home-title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  margin-bottom: 0.25rem;
+}
+
+.home-couple {
+  font-size: 1.2rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.home-days {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.home-cta {
+  display: inline-block;
+  background-color: var(--color-wine);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  padding: 0.9rem 2.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.home-cta:hover {
+  transform: scale(1.05);
+  background-color: var(--color-wine-dark);
+  color: #fff;
+}
+
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-hearts span {
+  position: absolute;
+  bottom: -10%;
+  font-size: 1.8rem;
+  opacity: 0.6;
+  animation: float-up 12s linear infinite;
+}
+
+.floating-hearts span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.floating-hearts span:nth-child(2) { left: 30%; animation-delay: 2s; font-size: 1.3rem; }
+.floating-hearts span:nth-child(3) { left: 50%; animation-delay: 4s; font-size: 2rem; }
+.floating-hearts span:nth-child(4) { left: 70%; animation-delay: 6s; font-size: 1.5rem; }
+.floating-hearts span:nth-child(5) { left: 85%; animation-delay: 8s; font-size: 1.7rem; }
+
+@keyframes float-up {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+}
+
+.home-gallery {
+  padding: 2.5rem 1.5rem 3.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.home-gallery-empty {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+.home-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.home-gallery-item {
+  margin: 0;
+  border-radius: var(--radius-soft);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+
+.home-gallery-item:hover {
+  transform: scale(1.03);
+}
+
+.home-gallery-item img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.home-gallery-item figcaption {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 480px) {
+  .home-cta {
+    font-size: 1.3rem;
+    padding: 0.8rem 2rem;
+  }
+}

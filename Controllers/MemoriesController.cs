@@ -5,7 +5,7 @@ namespace LoveMemory.Controllers;
 
 [Authorize]
 [Route("anilar")]
-public class AnilarController : Controller
+public class MemoriesController : Controller
 {
     [HttpGet("")]
     public IActionResult Index() => View();
