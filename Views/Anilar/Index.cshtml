@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Anılarımız";
+}
+
+<div class="text-center" style="padding: 3rem 1rem;">
+    <h1>Anılarımız 💕</h1>
+    <p>Bu sayfa yapım aşamasında…</p>
+    <form method="post" action="/cikis" style="margin-top: 1rem;">
+        @Html.AntiForgeryToken()
+        <button type="submit">Çıkış yap</button>
+    </form>
+</div>

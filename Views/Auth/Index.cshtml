@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Giriş";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<div class="pin-screen">
+    <div class="pin-card" id="pinCard" data-return-url="@returnUrl">
+        @Html.AntiForgeryToken()
+
+        <h1>Anılarımıza Hoş Geldin 💕</h1>
+        <p class="pin-sub">Girmek için 4 haneli PIN'i yaz</p>
+
+        <div class="pin-dots" id="pinDots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+        <p class="pin-error" id="pinError" hidden></p>
+
+        <div class="keypad">
+            <button type="button" class="key" data-digit="1">1</button>
+            <button type="button" class="key" data-digit="2">2</button>
+            <button type="button" class="key" data-digit="3">3</button>
+            <button type="button" class="key" data-digit="4">4</button>
+            <button type="button" class="key" data-digit="5">5</button>
+            <button type="button" class="key" data-digit="6">6</button>
+            <button type="button" class="key" data-digit="7">7</button>
+            <button type="button" class="key" data-digit="8">8</button>
+            <button type="button" class="key" data-digit="9">9</button>
+            <button type="button" class="key key-empty" disabled></button>
+            <button type="button" class="key" data-digit="0">0</button>
+            <button type="button" class="key key-delete" id="pinDelete" aria-label="Sil">⌫</button>
+        </div>
+
+        <div class="heart-success" id="heartSuccess" aria-hidden="true">💖</div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="~/css/giris.css" asp-append-version="true" />
+
+@section Scripts {
+    <script src="~/js/giris.js" asp-append-version="true"></script>
+}

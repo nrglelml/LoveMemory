@@ -1,0 +1,52 @@
+.admin-login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-cream);
+  padding: 1.5rem;
+}
+
+.admin-login-card {
+  background: #fff;
+  border-radius: var(--radius-soft);
+  box-shadow: var(--shadow-soft);
+  padding: 2rem;
+  max-width: 320px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.admin-login-card label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.admin-login-card input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-powder-pink);
+  border-radius: 0.5rem;
+  font-family: var(--font-body);
+}
+
+.admin-login-card button {
+  margin-top: 0.5rem;
+  padding: 0.7rem;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: var(--color-wine);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-login-card button:hover {
+  background-color: var(--color-wine-dark);
+}
+
+.admin-login-error {
+  color: var(--color-wine-dark);
+  font-weight: 600;
+}

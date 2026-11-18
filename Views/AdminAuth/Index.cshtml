@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Admin Girişi";
+    var error = ViewData["Error"] as string;
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<div class="admin-login-screen">
+    <form class="admin-login-card" method="post" action="/admin/giris">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <h1>Admin Girişi</h1>
+
+        @if (!string.IsNullOrEmpty(error))
+        {
+            <p class="admin-login-error">@error</p>
+        }
+
+        <label for="kullaniciAdi">Kullanıcı adı</label>
+        <input type="text" id="kullaniciAdi" name="kullaniciAdi" autocomplete="username" required />
+
+        <label for="sifre">Şifre</label>
+        <input type="password" id="sifre" name="sifre" autocomplete="current-password" required />
+
+        <button type="submit">Giriş yap</button>
+    </form>
+</div>
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />

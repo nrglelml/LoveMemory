@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<div style="padding: 2rem;">
+    <h1>Admin Paneli</h1>
+    <p>Yapım aşamasında…</p>
+    <form method="post" action="/cikis" style="margin-top: 1rem;">
+        @Html.AntiForgeryToken()
+        <button type="submit">Çıkış yap</button>
+    </form>
+</div>
