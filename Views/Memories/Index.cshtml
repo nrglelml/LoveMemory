@@ -1,12 +1,60 @@
 @{
     ViewData["Title"] = "Anılarımız";
+    var siteTitle = ViewBag.SiteTitle as string ?? "Anılarımız";
 }
 
-<div class="text-center" style="padding: 3rem 1rem;">
-    <h1>Anılarımız 💕</h1>
-    <p>Bu sayfa yapım aşamasında…</p>
-    <form method="post" action="/cikis" style="margin-top: 1rem;">
-        @Html.AntiForgeryToken()
-        <button type="submit">Çıkış yap</button>
-    </form>
+<div class="memories-shell">
+    <header class="memories-header">
+        <h1>@siteTitle 💕</h1>
+        <form method="post" action="/cikis" class="memories-logout-form">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="memories-logout-btn">Çıkış</button>
+        </form>
+    </header>
+
+    <nav class="memories-tabs" role="tablist">
+        <button type="button" class="memories-tab active" data-tab="harita" role="tab" aria-selected="true">🗺️ Harita</button>
+        <button type="button" class="memories-tab" data-tab="sayaclar" role="tab" aria-selected="false">⏳ Sayaçlar</button>
+        <button type="button" class="memories-tab" data-tab="mektuplar" role="tab" aria-selected="false">💌 Mektuplar</button>
+        <button type="button" class="memories-tab" data-tab="galeri" role="tab" aria-selected="false">🖼️ Galeri</button>
+    </nav>
+
+    <main class="memories-content">
+        <section class="memories-panel active" data-panel="harita">
+            <p class="memories-placeholder">Harita yakında burada olacak… 🗺️</p>
+        </section>
+        <section class="memories-panel" data-panel="sayaclar" hidden>
+            <p class="memories-placeholder">Sayaçlar yakında burada olacak… ⏳</p>
+        </section>
+        <section class="memories-panel" data-panel="mektuplar" hidden>
+            <p class="memories-placeholder">Mektuplar yakında burada olacak… 💌</p>
+        </section>
+        <section class="memories-panel" data-panel="galeri" hidden>
+            <p class="memories-placeholder">Galeri yakında burada olacak… 🖼️</p>
+        </section>
+    </main>
 </div>
+
+<div class="music-player" id="musicPlayer">
+    <div class="music-player-main">
+        <button type="button" class="music-player-toggle" id="musicToggle" aria-label="Çalma listesini aç/kapat">🎵</button>
+        <span class="music-player-title" id="musicTitle">Henüz şarkı yok</span>
+        <div class="music-player-controls">
+            <button type="button" id="musicPrev" aria-label="Önceki şarkı" disabled>⏮</button>
+            <button type="button" id="musicPlayPause" aria-label="Oynat/Duraklat" disabled>▶️</button>
+            <button type="button" id="musicNext" aria-label="Sonraki şarkı" disabled>⏭</button>
+        </div>
+    </div>
+    <div class="music-player-progress">
+        <div class="music-player-progress-bar" id="musicProgressBar"></div>
+    </div>
+    <div class="music-player-playlist" id="musicPlaylist" hidden>
+        <p class="memories-placeholder">Çalma listesi yakında…</p>
+    </div>
+</div>
+
+<link rel="stylesheet" href="~/css/anilar.css" asp-append-version="true" />
+
+@section Scripts {
+    <script src="~/js/anilar.js" asp-append-version="true"></script>
+}
