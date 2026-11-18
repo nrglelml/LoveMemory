@@ -9,8 +9,9 @@ App_Data/uploads/
 .vs/
 *.user
 
-## User secrets / local config
-appsettings.*.local.json
+## Yerel yapılandırma (bağlantı dizeleri makineye özel)
+appsettings.json
+appsettings.*.json
 
 ## Claude Code local settings
 .claude/settings.local.json
