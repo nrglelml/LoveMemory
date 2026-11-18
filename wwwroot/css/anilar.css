@@ -148,6 +148,7 @@
   max-width: 720px;
   margin-inline: auto;
   overflow: hidden;
+  cursor: pointer;
 }
 
 .music-player-progress-bar {
@@ -161,6 +162,30 @@
   margin: 0.75rem auto 0;
   max-height: 40vh;
   overflow-y: auto;
+}
+
+.playlist-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.playlist-item:hover {
+  background: var(--color-powder-pink);
+}
+
+.playlist-item.active {
+  background: var(--color-wine);
+  color: #fff;
+  font-weight: 700;
 }
 
 @media (max-width: 480px) {

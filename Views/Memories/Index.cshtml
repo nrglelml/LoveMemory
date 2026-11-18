@@ -34,7 +34,8 @@
             <p class="memories-placeholder" id="mektuplarBosDurum" hidden>Henüz mektup yok, ama yakında… 💌</p>
         </section>
         <section class="memories-panel" data-panel="galeri" hidden>
-            <p class="memories-placeholder">Galeri yakında burada olacak… 🖼️</p>
+            <div id="galeriKutusu" class="galeri-grid"></div>
+            <p class="memories-placeholder" id="galeriBosDurum" hidden>Henüz fotoğraf yok, ama yakında… 🖼️</p>
         </section>
     </main>
 </div>
@@ -81,11 +82,20 @@
     </div>
 </div>
 
+<div class="lightbox-overlay" id="lightboxOverlay" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Kapat">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxOnceki" aria-label="Önceki fotoğraf">‹</button>
+    <img id="lightboxImg" src="" alt="" />
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxSonraki" aria-label="Sonraki fotoğraf">›</button>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
+
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="~/css/anilar.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/harita.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/sayaclar.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/mektuplar.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/galeri.css" asp-append-version="true" />
 
 @section Scripts {
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -93,4 +103,6 @@
     <script src="~/js/harita.js" asp-append-version="true"></script>
     <script src="~/js/sayaclar.js" asp-append-version="true"></script>
     <script src="~/js/mektuplar.js" asp-append-version="true"></script>
+    <script src="~/js/galeri.js" asp-append-version="true"></script>
+    <script src="~/js/music.js" asp-append-version="true"></script>
 }
