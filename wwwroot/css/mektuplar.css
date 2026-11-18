@@ -1,0 +1,98 @@
+.mektuplar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.zarf-karti {
+  background: linear-gradient(160deg, #fff, var(--color-cream));
+  border: 2px solid var(--color-powder-pink);
+  border-radius: var(--radius-soft);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.zarf-karti:hover {
+  transform: translateY(-3px);
+}
+
+.zarf-karti.kilitli {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.zarf-ikon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.zarf-karti.aciliyor .zarf-ikon {
+  transform: rotateX(180deg);
+}
+
+.zarf-baslik {
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+}
+
+.zarf-durum {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.mektup-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(74, 44, 53, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 100;
+}
+
+.mektup-modal {
+  background: #fff;
+  border-radius: var(--radius-soft);
+  box-shadow: var(--shadow-soft);
+  max-width: 480px;
+  width: 100%;
+  padding: 1.75rem;
+  position: relative;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: zarf-ac 0.4s ease;
+}
+
+@keyframes zarf-ac {
+  from { opacity: 0; transform: scale(0.9) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.mektup-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  border: none;
+  background: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+
+.mektup-modal-tarih {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  margin-top: -0.5rem;
+}
+
+.mektup-modal-icerik {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  margin-top: 1rem;
+}

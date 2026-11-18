@@ -30,7 +30,8 @@
             <p class="memories-placeholder" id="sayaclarBosDurum" hidden>Henüz özel gün eklenmedi, ama yakında… 🎉</p>
         </section>
         <section class="memories-panel" data-panel="mektuplar" hidden>
-            <p class="memories-placeholder">Mektuplar yakında burada olacak… 💌</p>
+            <div id="mektuplarKutusu" class="mektuplar-grid"></div>
+            <p class="memories-placeholder" id="mektuplarBosDurum" hidden>Henüz mektup yok, ama yakında… 💌</p>
         </section>
         <section class="memories-panel" data-panel="galeri" hidden>
             <p class="memories-placeholder">Galeri yakında burada olacak… 🖼️</p>
@@ -71,14 +72,25 @@
     </div>
 </div>
 
+<div class="mektup-modal-overlay" id="mektupModalOverlay" hidden>
+    <div class="mektup-modal" role="dialog" aria-modal="true">
+        <button type="button" class="mektup-modal-close" id="mektupModalClose" aria-label="Kapat">✕</button>
+        <h2 id="mektupModalBaslik"></h2>
+        <p class="mektup-modal-tarih" id="mektupModalTarih"></p>
+        <div class="mektup-modal-icerik" id="mektupModalIcerik"></div>
+    </div>
+</div>
+
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="~/css/anilar.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/harita.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/sayaclar.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/mektuplar.css" asp-append-version="true" />
 
 @section Scripts {
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="~/js/anilar.js" asp-append-version="true"></script>
     <script src="~/js/harita.js" asp-append-version="true"></script>
     <script src="~/js/sayaclar.js" asp-append-version="true"></script>
+    <script src="~/js/mektuplar.js" asp-append-version="true"></script>
 }
