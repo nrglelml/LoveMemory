@@ -12,6 +12,7 @@ App_Data/uploads/
 ## Yerel yapılandırma (bağlantı dizeleri makineye özel)
 appsettings.json
 appsettings.*.json
+!appsettings.Example.json
 
 ## Claude Code local settings
 .claude/settings.local.json
