@@ -25,7 +25,9 @@
             <p class="memories-placeholder" id="haritaBosDurum" hidden>Henüz bir yer eklenmedi, ama yakında… 🗺️</p>
         </section>
         <section class="memories-panel" data-panel="sayaclar" hidden>
-            <p class="memories-placeholder">Sayaçlar yakında burada olacak… ⏳</p>
+            <p class="sayac-birlikte" id="birlikteGunSayaci" hidden></p>
+            <div id="sayaclarKutusu" class="sayaclar-grid"></div>
+            <p class="memories-placeholder" id="sayaclarBosDurum" hidden>Henüz özel gün eklenmedi, ama yakında… 🎉</p>
         </section>
         <section class="memories-panel" data-panel="mektuplar" hidden>
             <p class="memories-placeholder">Mektuplar yakında burada olacak… 💌</p>
@@ -72,9 +74,11 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="~/css/anilar.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/harita.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/sayaclar.css" asp-append-version="true" />
 
 @section Scripts {
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="~/js/anilar.js" asp-append-version="true"></script>
     <script src="~/js/harita.js" asp-append-version="true"></script>
+    <script src="~/js/sayaclar.js" asp-append-version="true"></script>
 }
