@@ -10,6 +10,13 @@
         galeri: null
     };
 
+    function calistirYukleyici(tabName) {
+        if (!loadedPanels.has(tabName) && typeof panelLoaders[tabName] === 'function') {
+            loadedPanels.add(tabName);
+            panelLoaders[tabName]();
+        }
+    }
+
     function activate(tabName) {
         tabs.forEach((tab) => {
             const isActive = tab.dataset.tab === tabName;
@@ -23,10 +30,7 @@
             panel.classList.toggle('active', isActive);
         });
 
-        if (!loadedPanels.has(tabName) && typeof panelLoaders[tabName] === 'function') {
-            loadedPanels.add(tabName);
-            panelLoaders[tabName]();
-        }
+        calistirYukleyici(tabName);
     }
 
     tabs.forEach((tab) => {
@@ -37,6 +41,11 @@
         panelLoaders,
         activate
     };
+
+    const baslangicSekmesi = document.querySelector('.memories-tab.active');
+    if (baslangicSekmesi) {
+        document.addEventListener('DOMContentLoaded', () => calistirYukleyici(baslangicSekmesi.dataset.tab));
+    }
 })();
 
 (function () {

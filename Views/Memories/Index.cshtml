@@ -21,7 +21,8 @@
 
     <main class="memories-content">
         <section class="memories-panel active" data-panel="harita">
-            <p class="memories-placeholder">Harita yakında burada olacak… 🗺️</p>
+            <div id="haritaKutusu" class="harita-box"></div>
+            <p class="memories-placeholder" id="haritaBosDurum" hidden>Henüz bir yer eklenmedi, ama yakında… 🗺️</p>
         </section>
         <section class="memories-panel" data-panel="sayaclar" hidden>
             <p class="memories-placeholder">Sayaçlar yakında burada olacak… ⏳</p>
@@ -53,8 +54,27 @@
     </div>
 </div>
 
+<div class="yer-modal-overlay" id="yerModalOverlay" hidden>
+    <div class="yer-modal" role="dialog" aria-modal="true">
+        <button type="button" class="yer-modal-close" id="yerModalClose" aria-label="Kapat">✕</button>
+        <div class="yer-modal-photos" id="yerModalPhotos">
+            <button type="button" class="yer-modal-photo-nav" id="yerFotoOnceki" aria-label="Önceki fotoğraf">‹</button>
+            <img id="yerFotoGoster" src="" alt="" />
+            <button type="button" class="yer-modal-photo-nav" id="yerFotoSonraki" aria-label="Sonraki fotoğraf">›</button>
+        </div>
+        <p class="yer-modal-foto-sayac" id="yerFotoSayac"></p>
+        <h2 id="yerModalBaslik"></h2>
+        <p class="yer-modal-tarih" id="yerModalTarih"></p>
+        <p class="yer-modal-not" id="yerModalNot"></p>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="~/css/anilar.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/harita.css" asp-append-version="true" />
 
 @section Scripts {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="~/js/anilar.js" asp-append-version="true"></script>
+    <script src="~/js/harita.js" asp-append-version="true"></script>
 }
