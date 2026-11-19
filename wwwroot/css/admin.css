@@ -299,3 +299,125 @@
   font-weight: 600;
   font-size: 0.85rem;
 }
+
+/* ---------- Yer formu: emoji seçici, fotoğraflar ---------- */
+
+.admin-form-wide {
+  max-width: 720px;
+}
+
+.admin-hint {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.admin-hint kbd {
+  background: var(--color-cream);
+  border: 1px solid var(--color-powder-pink);
+  border-radius: 0.3rem;
+  padding: 0 0.3rem;
+  font-family: inherit;
+}
+
+.admin-emoji-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.admin-form input.admin-emoji-input {
+  width: 4.5rem;
+  font-size: 1.6rem;
+  text-align: center;
+  padding: 0.3rem;
+}
+
+.admin-emoji-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.admin-emoji-btn {
+  border: 2px solid transparent;
+  background: var(--color-cream);
+  border-radius: 0.6rem;
+  font-size: 1.35rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-emoji-btn:hover {
+  transform: scale(1.12);
+}
+
+.admin-emoji-btn.secili {
+  border-color: var(--color-wine);
+  background: var(--color-powder-pink);
+}
+
+.admin-fieldset {
+  border: 2px dashed var(--color-powder-pink);
+  border-radius: var(--radius-soft);
+  padding: 1rem;
+  margin: 0.75rem 0 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.admin-fieldset legend {
+  font-weight: 700;
+  color: var(--color-wine);
+  padding: 0 0.4rem;
+}
+
+.admin-photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.admin-photo-grid:empty {
+  display: none;
+}
+
+.admin-photo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.admin-photo-grid .admin-thumb {
+  width: 88px;
+  height: 88px;
+}
+
+.admin-photo-item-actions {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.admin-map-pin-wrap {
+  background: none;
+  border: none;
+}
+
+.admin-map-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--color-wine);
+  font-size: 1.4rem;
+  box-shadow: 0 4px 10px rgba(138, 40, 70, 0.35);
+}

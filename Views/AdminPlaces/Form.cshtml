@@ -1,77 +1,139 @@
 @model LoveMemory.Models.PlaceFormViewModel
 @{
-    ViewData["Title"] = Model.Id == 0 ? "Yeni Yer" : "Yeri Düzenle";
+    ViewData["Title"] = Model.Id == 0 ? "Yeni Anı Yeri" : "Anı Yerini Düzenle";
     Layout = "_AdminLayout";
     var postUrl = Model.Id == 0 ? "/admin/yerler/yeni" : $"/admin/yerler/{Model.Id}/duzenle";
     var haritaVarMi = Model.Latitude != 0 || Model.Longitude != 0;
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+    var hazirEmojiler = new[] { "💗", "💕", "💋", "🥰", "☕", "🍕", "🍦", "🍷", "🎬", "🎡", "🎶", "🌊", "🏖️", "⛰️", "🌸", "🌙", "✈️", "🚗", "🏠", "🎂", "💍", "📸", "🛍️", "🐱" };
 }
 
-<h1>@ViewData["Title"]</h1>
+<div class="admin-header-row">
+    <h1>@ViewData["Title"]</h1>
+    <a href="/admin/yerler" class="admin-btn admin-btn-secondary">← Yerler</a>
+</div>
 
-<form method="post" action="@postUrl" class="admin-form">
+<form method="post" action="@postUrl" enctype="multipart/form-data" class="admin-form admin-form-wide" id="yerFormu">
     @Html.AntiForgeryToken()
     <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="All" class="admin-error-text"></div>
 
-    <label asp-for="Name">Ad</label>
-    <input asp-for="Name" required />
+    <label asp-for="Name">Yerin adı</label>
+    <input asp-for="Name" required placeholder="ör. İlk buluştuğumuz kafe" />
     <span asp-validation-for="Name" class="admin-error-text"></span>
 
-    <label for="aramaKutusu">Haritada ara</label>
+    <label for="aramaKutusu">📍 Konum</label>
     <div class="admin-search-row">
-        <input type="text" id="aramaKutusu" placeholder="Adres veya yer adı yaz…" />
+        <input type="text" id="aramaKutusu" placeholder="Adres veya yer adı ara…" />
         <button type="button" id="aramaButon" class="admin-btn admin-btn-secondary">Ara</button>
     </div>
     <div id="aramaSonuclari" class="admin-search-results"></div>
 
     <div id="yerHarita" class="admin-map"></div>
-    <p style="font-size:0.85rem;color:var(--color-text-muted);">Haritaya tıklayarak da konum seçebilirsin.</p>
+    <p class="admin-hint" id="konumBilgi">
+        @(haritaVarMi ? "Konum seçildi ✔ Değiştirmek için haritada başka bir yere tıkla." : "Haritada bir yere tıklayarak konumu seç.")
+    </p>
+    <input type="hidden" name="Latitude" id="enlemInput" value="@Model.Latitude.ToString(inv)" />
+    <input type="hidden" name="Longitude" id="boylamInput" value="@Model.Longitude.ToString(inv)" />
 
-    <div class="admin-form-row">
-        <div>
-            <label for="enlemInput">Enlem</label>
-            <input type="number" step="any" name="Latitude" id="enlemInput" value="@Model.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture)" readonly required />
-        </div>
-        <div>
-            <label for="boylamInput">Boylam</label>
-            <input type="number" step="any" name="Longitude" id="boylamInput" value="@Model.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture)" readonly required />
-        </div>
+    <label asp-for="Emoji">Haritada görünecek emoji</label>
+    <div class="admin-emoji-row">
+        <input asp-for="Emoji" maxlength="16" placeholder="💗" class="admin-emoji-input" autocomplete="off" />
+        <span class="admin-hint">Listeden seç ya da kendi emojini yaz (Windows: <kbd>Win</kbd> + <kbd>.</kbd>)</span>
+    </div>
+    <div class="admin-emoji-picker" id="emojiSecici">
+        @foreach (var e in hazirEmojiler)
+        {
+            <button type="button" class="admin-emoji-btn" data-emoji="@e">@e</button>
+        }
     </div>
 
     <label asp-for="VisitDate">Ziyaret tarihi</label>
     <input asp-for="VisitDate" type="date" />
 
-    <label asp-for="Emoji">Emoji (opsiyonel)</label>
-    <input asp-for="Emoji" maxlength="4" placeholder="💕" />
+    <label asp-for="Note">Notun</label>
+    <textarea asp-for="Note" rows="5" placeholder="Bu yerde ne olmuştu? Neden özel?"></textarea>
 
-    <label asp-for="Note">Not</label>
-    <textarea asp-for="Note" rows="4"></textarea>
+    <fieldset class="admin-fieldset">
+        <legend>📸 Bu yerin fotoğrafları</legend>
 
-    <button type="submit" class="admin-btn">Kaydet</button>
+        @if (Model.ExistingPhotos.Any())
+        {
+            <div class="admin-photo-grid">
+                @foreach (var photo in Model.ExistingPhotos)
+                {
+                    <div class="admin-photo-item">
+                        <img src="/medya/fotograf/@photo.Id" alt="@photo.Caption" class="admin-thumb" loading="lazy" />
+                        <div class="admin-photo-item-actions">
+                            <a href="/admin/fotograflar/@photo.Id/duzenle" title="Açıklama, sıralama, ana sayfada gösterme">Düzenle</a>
+                            <button type="submit" form="fotoSil_@photo.Id" class="admin-link-button">Sil</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else if (Model.Id != 0)
+        {
+            <p class="admin-hint">Bu yere henüz fotoğraf eklenmemiş.</p>
+        }
+
+        <label for="yeniFotolar">Yeni fotoğraf ekle (birden fazla seçebilirsin)</label>
+        <input type="file" name="NewPhotos" id="yeniFotolar" multiple accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif" />
+        <p class="admin-hint">jpg, png, webp, gif — her biri en fazla 10 MB. İlk fotoğraf haritadaki baloncukta görünür.</p>
+        <div class="admin-photo-grid" id="yeniFotoOnizleme"></div>
+
+        <div class="admin-checkbox-row">
+            <input asp-for="NewPhotosPublic" type="checkbox" />
+            <label asp-for="NewPhotosPublic">Yeni fotoğrafları ana sayfada (herkese açık) da göster</label>
+        </div>
+    </fieldset>
+
+    <button type="submit" class="admin-btn">Kaydet 💾</button>
 </form>
+
+@* Fotoğraf silme formları ana formun dışında olmalı (iç içe form olamaz); butonlar `form` özniteliğiyle bunlara bağlanır *@
+@foreach (var photo in Model.ExistingPhotos)
+{
+    <form method="post" action="/admin/yerler/@Model.Id/fotograf/@photo.Id/sil" id="fotoSil_@photo.Id" hidden
+          onsubmit="return confirm('Bu fotoğrafı silmek istediğine emin misin?');">
+        @Html.AntiForgeryToken()
+    </form>
+}
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
 @section Scripts {
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
-        const baslangicEnlem = @Model.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        const baslangicBoylam = @Model.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        const baslangicEnlem = @Model.Latitude.ToString(inv);
+        const baslangicBoylam = @Model.Longitude.ToString(inv);
         const haritaBaslangicVarMi = @(haritaVarMi ? "true" : "false");
 
         const map = L.map('yerHarita').setView(
-            haritaBaslangicVarMi ? [baslangicEnlem, baslangicBoylam] : [41.0082, 28.9784],
-            haritaBaslangicVarMi ? 13 : 6
+            haritaBaslangicVarMi ? [baslangicEnlem, baslangicBoylam] : [39.0, 35.0],
+            haritaBaslangicVarMi ? 15 : 5
         );
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; OpenStreetMap katkıda bulunanlar'
+            attribution: '&copy; OpenStreetMap katkıda bulunanlar',
+            maxZoom: 19
         }).addTo(map);
-
-        let marker = haritaBaslangicVarMi
-            ? L.marker([baslangicEnlem, baslangicBoylam]).addTo(map)
-            : null;
 
         const enlemInput = document.getElementById('enlemInput');
         const boylamInput = document.getElementById('boylamInput');
+        const emojiInput = document.getElementById('Emoji');
+        const konumBilgi = document.getElementById('konumBilgi');
+
+        // İşaretçi, seçilen emojiyi gösterir — iç kısımdaki haritada nasıl görüneceğinin önizlemesi
+        function emojiIkonu() {
+            const span = document.createElement('span');
+            span.className = 'admin-map-pin';
+            span.textContent = emojiInput.value.trim() || '💗';
+            return L.divIcon({ className: 'admin-map-pin-wrap', html: span, iconSize: [44, 44], iconAnchor: [22, 44] });
+        }
+
+        let marker = haritaBaslangicVarMi
+            ? L.marker([baslangicEnlem, baslangicBoylam], { icon: emojiIkonu() }).addTo(map)
+            : null;
 
         function konumSec(lat, lng) {
             enlemInput.value = lat;
@@ -79,29 +141,69 @@
             if (marker) {
                 marker.setLatLng([lat, lng]);
             } else {
-                marker = L.marker([lat, lng]).addTo(map);
+                marker = L.marker([lat, lng], { icon: emojiIkonu() }).addTo(map);
             }
+            konumBilgi.textContent = 'Konum seçildi ✔ Değiştirmek için haritada başka bir yere tıkla.';
         }
 
-        map.on('click', (e) => {
-            konumSec(e.latlng.lat, e.latlng.lng);
+        map.on('click', (e) => konumSec(e.latlng.lat, e.latlng.lng));
+
+        function emojiGuncelle() {
+            marker?.setIcon(emojiIkonu());
+            document.querySelectorAll('.admin-emoji-btn').forEach((b) => {
+                b.classList.toggle('secili', b.dataset.emoji === emojiInput.value.trim());
+            });
+        }
+
+        emojiInput.addEventListener('input', emojiGuncelle);
+        document.getElementById('emojiSecici').addEventListener('click', (e) => {
+            const btn = e.target.closest('.admin-emoji-btn');
+            if (!btn) {
+                return;
+            }
+            emojiInput.value = btn.dataset.emoji;
+            emojiGuncelle();
+        });
+        emojiGuncelle();
+
+        document.getElementById('yerFormu').addEventListener('submit', (e) => {
+            if (!enlemInput.value || (Number(enlemInput.value) === 0 && Number(boylamInput.value) === 0)) {
+                e.preventDefault();
+                konumBilgi.textContent = '⚠️ Lütfen önce haritadan bir konum seç.';
+                konumBilgi.classList.add('admin-error-text');
+                document.getElementById('yerHarita').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
         });
 
-        document.getElementById('aramaButon').addEventListener('click', async () => {
+        // Seçilen yeni fotoğrafların önizlemesi
+        document.getElementById('yeniFotolar').addEventListener('change', (e) => {
+            const kutu = document.getElementById('yeniFotoOnizleme');
+            kutu.querySelectorAll('img').forEach((img) => URL.revokeObjectURL(img.src));
+            kutu.innerHTML = '';
+            Array.from(e.target.files).forEach((file) => {
+                const img = document.createElement('img');
+                img.className = 'admin-thumb';
+                img.src = URL.createObjectURL(file);
+                img.alt = file.name;
+                kutu.appendChild(img);
+            });
+        });
+
+        async function ara() {
             const q = document.getElementById('aramaKutusu').value.trim();
             if (!q) {
                 return;
             }
 
             const sonucKutusu = document.getElementById('aramaSonuclari');
-            sonucKutusu.innerHTML = 'Aranıyor…';
+            sonucKutusu.textContent = 'Aranıyor…';
 
             try {
-                const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}`);
+                const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&accept-language=tr&q=${encodeURIComponent(q)}`);
                 const sonuclar = await res.json();
 
                 if (!sonuclar.length) {
-                    sonucKutusu.innerHTML = 'Sonuç bulunamadı.';
+                    sonucKutusu.textContent = 'Sonuç bulunamadı.';
                     return;
                 }
 
@@ -114,14 +216,22 @@
                     item.addEventListener('click', () => {
                         const lat = parseFloat(sonuc.lat);
                         const lng = parseFloat(sonuc.lon);
-                        map.setView([lat, lng], 15);
+                        map.setView([lat, lng], 16);
                         konumSec(lat, lng);
                         sonucKutusu.innerHTML = '';
                     });
                     sonucKutusu.appendChild(item);
                 });
             } catch {
-                sonucKutusu.innerHTML = 'Arama sırasında bir hata oluştu.';
+                sonucKutusu.textContent = 'Arama sırasında bir hata oluştu.';
+            }
+        }
+
+        document.getElementById('aramaButon').addEventListener('click', ara);
+        document.getElementById('aramaKutusu').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault(); // formu göndermesin
+                ara();
             }
         });
     </script>

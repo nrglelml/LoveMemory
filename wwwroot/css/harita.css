@@ -1,89 +1,357 @@
-.harita-box {
-  height: 420px;
-  border-radius: var(--radius-soft);
+/* ---------- Harita sahnesi (Snapchat haritası tarzı, sayfanın içinde) ---------- */
+
+.memories-panel-map {
+  padding: 0;
   overflow: hidden;
 }
 
-.kalp-marker span {
-  font-size: 1.8rem;
-  filter: drop-shadow(0 2px 3px rgba(138, 40, 70, 0.4));
-  display: inline-block;
-  transition: transform 0.15s ease;
-}
-
-.kalp-marker:hover span {
-  transform: scale(1.2);
-}
-
-.yer-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(74, 44, 53, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  z-index: 100;
-}
-
-.yer-modal {
-  background: #fff;
-  border-radius: var(--radius-soft);
-  box-shadow: var(--shadow-soft);
-  max-width: 420px;
-  width: 100%;
-  padding: 1.5rem;
+.harita-sahne {
   position: relative;
-  max-height: 85vh;
-  overflow-y: auto;
+  height: calc(100dvh - 15rem);
+  min-height: 420px;
+  max-height: 820px;
+  border-radius: var(--radius-soft);
+  overflow: hidden;
+  isolation: isolate; /* Leaflet katmanları müzik çaların / modalların üstüne çıkmasın */
 }
 
-.yer-modal-close {
+.harita-box {
+  position: absolute;
+  inset: 0;
+  background: var(--color-powder-pink);
+}
+
+/* Haritaya hafif sıcak/pembe bir ton */
+.harita-box .leaflet-tile-pane {
+  filter: saturate(0.85) sepia(0.12) hue-rotate(-10deg) brightness(1.03);
+}
+
+.harita-ust-bar {
   position: absolute;
   top: 0.75rem;
+  left: 0.75rem;
   right: 0.75rem;
-  border: none;
-  background: none;
-  font-size: 1.3rem;
-  cursor: pointer;
-  color: var(--color-text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 500;
 }
 
-.yer-modal-photos {
+.harita-ust-bar > * {
+  pointer-events: auto;
+}
+
+.harita-rozet {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  color: var(--color-wine);
+  font-weight: 700;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  font-size: 0.95rem;
+}
+
+.harita-hepsi-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease;
+}
+
+.harita-hepsi-btn:hover {
+  transform: scale(1.08);
+}
+
+.harita-bos {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 1rem 1.4rem;
+  border-radius: var(--radius-soft);
+  box-shadow: var(--shadow-soft);
+  color: var(--color-text-muted);
+  text-align: center;
+  z-index: 500;
+  width: max-content;
+  max-width: 80%;
+}
+
+.harita-sahne .leaflet-control-zoom {
+  border: none;
+  box-shadow: var(--shadow-soft);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.harita-sahne .leaflet-control-zoom a {
+  color: var(--color-wine);
+}
+
+/* ---------- İşaretçiler: yuvarlak baloncuk + emoji rozeti + isim ---------- */
+
+.yer-pin-kapsayici {
+  background: none;
+  border: none;
+}
+
+.yer-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 64px;
+  cursor: pointer;
+}
+
+.yer-pin-baloncuk {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px rgba(138, 40, 70, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transform-origin: 50% 100%;
+}
+
+/* Alttaki küçük "iğne" ucu */
+.yer-pin-baloncuk::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 2px;
+  z-index: -1;
+}
+
+.yer-pin-baloncuk img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.yer-pin-baloncuk-emoji {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.9rem;
+  line-height: 1;
+  background: var(--color-powder-pink);
 }
 
-.yer-modal-photos img {
-  max-width: 100%;
-  max-height: 240px;
-  border-radius: 0.75rem;
-  object-fit: cover;
+.yer-pin-rozet {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(138, 40, 70, 0.3);
 }
 
-.yer-modal-photo-nav {
+.yer-pin-etiket {
+  margin-top: 12px;
+  max-width: 120px;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-wine-dark);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 6px rgba(138, 40, 70, 0.18);
+}
+
+.yer-pin:hover .yer-pin-baloncuk {
+  transform: scale(1.1);
+}
+
+.yer-pin-kapsayici.secili .yer-pin-baloncuk {
+  transform: scale(1.18);
+  border-color: var(--color-wine);
+  box-shadow: 0 6px 18px rgba(138, 40, 70, 0.5);
+}
+
+.yer-pin-kapsayici.secili .yer-pin-baloncuk::after {
+  background: var(--color-wine);
+}
+
+.yer-pin-kapsayici.secili {
+  z-index: 10000 !important;
+}
+
+/* ---------- Alttan kayan yer kartı (haritanın içinde) ---------- */
+
+.yer-kart {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  max-height: 62%;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 1.25rem;
+  box-shadow: 0 -6px 30px rgba(92, 24, 48, 0.25);
+  padding: 0.6rem 1.1rem 1.1rem;
+  z-index: 600;
+  transform: translateY(110%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+.yer-kart.acik {
+  transform: translateY(0);
+}
+
+.yer-kart-tutamak {
+  width: 2.5rem;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: var(--color-powder-pink);
+  margin: 0 auto 0.6rem;
+}
+
+.yer-kart-kapat {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.75rem;
   border: none;
   background: var(--color-powder-pink);
   color: var(--color-wine-dark);
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   cursor: pointer;
-  flex: 0 0 auto;
 }
 
-.yer-modal-foto-sayac {
-  text-align: center;
-  font-size: 0.85rem;
+.yer-kart-baslik {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-right: 2.5rem;
+}
+
+.yer-kart-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.yer-kart-baslik h2 {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.yer-kart-tarih {
+  margin: 0.15rem 0 0;
   color: var(--color-text-muted);
-  margin-bottom: 0.75rem;
+  font-size: 0.88rem;
 }
 
-.yer-modal-tarih {
+.yer-kart-fotolar {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.85rem 0 0.4rem;
+  scrollbar-width: thin;
+}
+
+.yer-kart-foto {
+  flex: 0 0 auto;
+  width: 9.5rem;
+  height: 9.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  cursor: zoom-in;
+  scroll-snap-align: start;
+  box-shadow: var(--shadow-soft);
+  background: var(--color-powder-pink);
+  transition: transform 0.2s ease;
+}
+
+.yer-kart-foto:hover {
+  transform: scale(1.03);
+}
+
+.yer-kart-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.yer-kart-foto-bos {
+  margin: 0.25rem 0;
   color: var(--color-text-muted);
   font-size: 0.9rem;
+}
+
+.yer-kart-not {
+  margin: 0.6rem 0 0;
+  white-space: pre-line;
+  line-height: 1.55;
+}
+
+.yer-kart-not:empty {
+  display: none;
+}
+
+/* ---------- Mobil: harita kenardan kenara ---------- */
+
+@media (max-width: 600px) {
+  .memories-panel-map {
+    margin-inline: -1.25rem;
+    border-radius: 0;
+  }
+
+  .harita-sahne {
+    border-radius: 0;
+    height: calc(100dvh - 13.5rem);
+  }
+
+  .yer-kart {
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
+  }
+
+  .yer-kart-foto {
+    width: 8rem;
+    height: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yer-kart {
+    transition: none;
+  }
 }

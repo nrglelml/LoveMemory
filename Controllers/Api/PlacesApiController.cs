@@ -28,11 +28,26 @@ public class PlacesApiController : Controller
                 latitude = p.Latitude,
                 longitude = p.Longitude,
                 emoji = p.Emoji,
-                visitDate = p.VisitDate
+                visitDate = p.VisitDate,
+                photoCount = p.Photos.Count,
+                coverPhotoId = p.Photos
+                    .OrderBy(ph => ph.SortOrder)
+                    .Select(ph => (int?)ph.Id)
+                    .FirstOrDefault()
             })
             .ToListAsync();
 
-        return Json(places);
+        return Json(places.Select(p => new
+        {
+            p.id,
+            p.name,
+            p.latitude,
+            p.longitude,
+            p.emoji,
+            p.visitDate,
+            p.photoCount,
+            coverUrl = p.coverPhotoId is int photoId ? $"/medya/fotograf/{photoId}" : null
+        }));
     }
 
     [HttpGet("{id:int}")]

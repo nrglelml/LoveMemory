@@ -20,9 +20,31 @@
     </nav>
 
     <main class="memories-content">
-        <section class="memories-panel active" data-panel="harita">
-            <div id="haritaKutusu" class="harita-box"></div>
-            <p class="memories-placeholder" id="haritaBosDurum" hidden>Henüz bir yer eklenmedi, ama yakında… 🗺️</p>
+        <section class="memories-panel memories-panel-map active" data-panel="harita">
+            <div class="harita-sahne">
+                <div id="haritaKutusu" class="harita-box"></div>
+
+                <div class="harita-ust-bar">
+                    <span class="harita-rozet" id="haritaSayac">💗 Anılarımız</span>
+                    <button type="button" class="harita-hepsi-btn" id="haritaHepsiniGoster" aria-label="Tüm anıları göster">🌍</button>
+                </div>
+
+                <p class="harita-bos" id="haritaBosDurum" hidden>Henüz bir yer eklenmedi, ama yakında… 🗺️</p>
+
+                <article class="yer-kart" id="yerKart" aria-live="polite" hidden>
+                    <div class="yer-kart-tutamak" aria-hidden="true"></div>
+                    <button type="button" class="yer-kart-kapat" id="yerKartKapat" aria-label="Kapat">✕</button>
+                    <header class="yer-kart-baslik">
+                        <span class="yer-kart-emoji" id="yerKartEmoji"></span>
+                        <div>
+                            <h2 id="yerKartAd"></h2>
+                            <p class="yer-kart-tarih" id="yerKartTarih"></p>
+                        </div>
+                    </header>
+                    <div class="yer-kart-fotolar" id="yerKartFotolar"></div>
+                    <p class="yer-kart-not" id="yerKartNot"></p>
+                </article>
+            </div>
         </section>
         <section class="memories-panel" data-panel="sayaclar" hidden>
             <p class="sayac-birlikte" id="birlikteGunSayaci" hidden></p>
@@ -55,21 +77,6 @@
     </div>
     <div class="music-player-playlist" id="musicPlaylist" hidden>
         <p class="memories-placeholder">Çalma listesi yakında…</p>
-    </div>
-</div>
-
-<div class="yer-modal-overlay" id="yerModalOverlay" hidden>
-    <div class="yer-modal" role="dialog" aria-modal="true">
-        <button type="button" class="yer-modal-close" id="yerModalClose" aria-label="Kapat">✕</button>
-        <div class="yer-modal-photos" id="yerModalPhotos">
-            <button type="button" class="yer-modal-photo-nav" id="yerFotoOnceki" aria-label="Önceki fotoğraf">‹</button>
-            <img id="yerFotoGoster" src="" alt="" />
-            <button type="button" class="yer-modal-photo-nav" id="yerFotoSonraki" aria-label="Sonraki fotoğraf">›</button>
-        </div>
-        <p class="yer-modal-foto-sayac" id="yerFotoSayac"></p>
-        <h2 id="yerModalBaslik"></h2>
-        <p class="yer-modal-tarih" id="yerModalTarih"></p>
-        <p class="yer-modal-not" id="yerModalNot"></p>
     </div>
 </div>
 
