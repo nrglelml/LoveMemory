@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication;
 using LoveMemory.Data;
 using LoveMemory.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -29,6 +30,17 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.SlidingExpiration = true;
         options.Events = new CookieAuthenticationEvents
         {
+            // Misafir girişi uygulamanın bu çalışmasına bağlı: uygulama yeniden başlayınca PIN tekrar sorulur
+            OnValidatePrincipal = async context =>
+            {
+                var principal = context.Principal;
+                if (principal?.IsInRole("Guest") == true
+                    && principal.FindFirst(AppInstance.ClaimType)?.Value != AppInstance.Id)
+                {
+                    context.RejectPrincipal();
+                    await context.HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+                }
+            },
             OnRedirectToLogin = context =>
             {
                 if (context.Request.Path.StartsWithSegments("/api"))

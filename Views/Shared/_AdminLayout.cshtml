@@ -1,4 +1,22 @@
 ﻿<!DOCTYPE html>
+@{
+    var yol = Context.Request.Path.Value ?? "/admin";
+    string Aktif(string bolum) =>
+        bolum == "/admin"
+            ? (yol.TrimEnd('/') == "/admin" ? "aktif" : "")
+            : (yol.StartsWith(bolum, StringComparison.OrdinalIgnoreCase) ? "aktif" : "");
+
+    var menu = new[]
+    {
+        ("/admin", "Genel Bakış", "M3 12 12 4l9 8M5 10v10h5v-6h4v6h5V10"),
+        ("/admin/yerler", "Yerler", "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"),
+        ("/admin/fotograflar", "Fotoğraflar", "M4 6h16v14H4zM8.5 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM4 18l5-5 4 4 3-3 4 4"),
+        ("/admin/mektuplar", "Mektuplar", "M3 6h18v13H3zM3.5 7l8.5 6.5L20.5 7"),
+        ("/admin/sarkilar", "Şarkılar", "M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"),
+        ("/admin/ozel-gunler", "Özel Günler", "M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"),
+        ("/admin/ayarlar", "Ayarlar", "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z")
+    };
+}
 <html lang="tr">
 <head>
     <meta charset="utf-8" />
@@ -11,32 +29,63 @@
     <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
 </head>
 <body class="admin-body">
-    <header class="admin-nav">
-        <a class="admin-nav-brand" href="/admin">Admin Paneli</a>
-        <nav class="admin-nav-links">
-            <a href="/admin/yerler">Yerler</a>
-            <a href="/admin/fotograflar">Fotoğraflar</a>
-            <a href="/admin/sarkilar">Şarkılar</a>
-            <a href="/admin/mektuplar">Mektuplar</a>
-            <a href="/admin/ozel-gunler">Özel Günler</a>
-            <a href="/admin/ayarlar">Ayarlar</a>
-        </nav>
-        <form method="post" action="/cikis" class="admin-logout-form">
-            @Html.AntiForgeryToken()
-            <button type="submit">Çıkış</button>
-        </form>
-    </header>
-    <main class="admin-main">
-        @if (TempData["Basari"] is string basariMesaji)
-        {
-            <div class="admin-flash admin-flash-success">@basariMesaji</div>
-        }
-        @if (TempData["Hata"] is string hataMesaji)
-        {
-            <div class="admin-flash admin-flash-error">@hataMesaji</div>
-        }
-        @RenderBody()
-    </main>
+    <div class="admin-kabuk">
+        <aside class="admin-yan">
+            <a class="admin-marka" href="/admin">
+                <span class="admin-marka-kalp" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.4 2.5h1.8c.8-1.4 2.3-2.5 4.4-2.5 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+                </span>
+                <span class="admin-marka-yazi">
+                    <strong>Anı Haritası</strong>
+                    <small>Yönetim paneli</small>
+                </span>
+            </a>
+
+            <nav class="admin-menu" aria-label="Yönetim menüsü">
+                @foreach (var (href, ad, ikon) in menu)
+                {
+                    <a href="@href" class="@Aktif(href)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="@ikon"/></svg>
+                        <span>@ad</span>
+                    </a>
+                }
+            </nav>
+
+            <div class="admin-yan-alt">
+                <a href="/anilar" target="_blank" rel="noopener" class="admin-yan-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+                    <span>Siteyi gör</span>
+                </a>
+                <form method="post" action="/cikis" class="admin-logout-form">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="admin-yan-link">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>
+                        <span>Çıkış</span>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            @if (TempData["Basari"] is string basariMesaji)
+            {
+                <div class="admin-flash admin-flash-success" role="status">
+                    <span class="admin-flash-ikon">✓</span>
+                    <span>@basariMesaji</span>
+                    <button type="button" class="admin-flash-kapat" aria-label="Kapat" onclick="this.parentElement.remove()">✕</button>
+                </div>
+            }
+            @if (TempData["Hata"] is string hataMesaji)
+            {
+                <div class="admin-flash admin-flash-error" role="alert">
+                    <span class="admin-flash-ikon">!</span>
+                    <span>@hataMesaji</span>
+                    <button type="button" class="admin-flash-kapat" aria-label="Kapat" onclick="this.parentElement.remove()">✕</button>
+                </div>
+            }
+            @RenderBody()
+        </main>
+    </div>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

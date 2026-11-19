@@ -34,7 +34,7 @@ else
                     <td><img class="admin-thumb" src="/medya/fotograf/@photo.Id" alt="" /></td>
                     <td>@(photo.Caption ?? "-")</td>
                     <td>@(photo.Place?.Name ?? "Genel galeri")</td>
-                    <td>@(photo.IsPublic ? "Evet" : "Hayır")</td>
+                    <td><span class="admin-rozet @(photo.IsPublic ? "acik" : "")">@(photo.IsPublic ? "Ana sayfada" : "Gizli")</span></td>
                     <td>@photo.SortOrder</td>
                     <td class="admin-table-actions">
                         <a href="/admin/fotograflar/@photo.Id/duzenle">Düzenle</a>

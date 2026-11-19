@@ -1,7 +1,134 @@
+@model LoveMemory.Models.AdminDashboardViewModel
 @{
-    ViewData["Title"] = "Admin Paneli";
+    ViewData["Title"] = "Genel Bakış";
     Layout = "_AdminLayout";
+    var tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
 }
 
-<h1>Admin Paneli</h1>
-<p>Soldaki (üstteki) menüden yönetmek istediğin bölümü seç.</p>
+<section class="pano-karsilama">
+    <div>
+        <p class="pano-ust">Hoş geldin 💗</p>
+        <h1>Anılarınızı yönet</h1>
+        <p class="pano-alt">
+            @if (!string.IsNullOrWhiteSpace(Model.CoupleNames))
+            {
+                <span>@Model.CoupleNames</span>
+            }
+            @if (Model.DaysTogether is int gun)
+            {
+                <span class="pano-rozet"><strong>@gun.ToString("N0", tr)</strong> gündür birlikte</span>
+            }
+        </p>
+    </div>
+    <a class="admin-btn admin-btn-acik" href="/anilar" target="_blank" rel="noopener">
+        Siteyi görüntüle
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+    </a>
+</section>
+
+<section class="pano-istatistik">
+    <a class="istatistik-kart" href="/admin/yerler">
+        <span class="istatistik-ikon">📍</span>
+        <span class="istatistik-sayi">@Model.PlaceCount</span>
+        <span class="istatistik-etiket">Anı yeri</span>
+    </a>
+    <a class="istatistik-kart" href="/admin/fotograflar">
+        <span class="istatistik-ikon">📸</span>
+        <span class="istatistik-sayi">@Model.PhotoCount</span>
+        <span class="istatistik-etiket">Fotoğraf <small>· @Model.PublicPhotoCount ana sayfada</small></span>
+    </a>
+    <a class="istatistik-kart" href="/admin/mektuplar">
+        <span class="istatistik-ikon">💌</span>
+        <span class="istatistik-sayi">@Model.LetterCount</span>
+        <span class="istatistik-etiket">Mektup <small>· @Model.LockedLetterCount kilitli</small></span>
+    </a>
+    <a class="istatistik-kart" href="/admin/sarkilar">
+        <span class="istatistik-ikon">🎵</span>
+        <span class="istatistik-sayi">@Model.SongCount</span>
+        <span class="istatistik-etiket">Şarkı</span>
+    </a>
+    <a class="istatistik-kart" href="/admin/ozel-gunler">
+        <span class="istatistik-ikon">🎉</span>
+        <span class="istatistik-sayi">@Model.SpecialDateCount</span>
+        <span class="istatistik-etiket">Özel gün</span>
+    </a>
+</section>
+
+<div class="pano-izgara">
+    <section class="pano-kart">
+        <header class="pano-kart-baslik">
+            <h2>Hızlı işlemler</h2>
+        </header>
+        <div class="hizli-islemler">
+            <a href="/admin/yerler/yeni"><span>📍</span>Yeni anı yeri</a>
+            <a href="/admin/fotograflar/yeni"><span>📸</span>Fotoğraf yükle</a>
+            <a href="/admin/mektuplar/yeni"><span>✍️</span>Mektup yaz</a>
+            <a href="/admin/sarkilar/yeni"><span>🎵</span>Şarkı ekle</a>
+            <a href="/admin/ozel-gunler/yeni"><span>🎉</span>Özel gün ekle</a>
+            <a href="/admin/ayarlar"><span>⚙️</span>Ayarlar</a>
+        </div>
+    </section>
+
+    <section class="pano-kart">
+        <header class="pano-kart-baslik">
+            <h2>Yaklaşan özel günler</h2>
+            <a href="/admin/ozel-gunler">Tümü →</a>
+        </header>
+        @if (Model.UpcomingDates.Count == 0)
+        {
+            <p class="admin-empty-inline">Yaklaşan bir özel gün yok. <a href="/admin/ozel-gunler/yeni">Bir tane ekle</a></p>
+        }
+        else
+        {
+            <ul class="pano-liste">
+                @foreach (var d in Model.UpcomingDates)
+                {
+                    <li>
+                        <span class="pano-liste-emoji">@(string.IsNullOrWhiteSpace(d.Emoji) ? "💗" : d.Emoji)</span>
+                        <span class="pano-liste-yazi">
+                            <strong>@d.Name</strong>
+                            <small>@d.Date.ToString("d MMMM yyyy", tr)</small>
+                        </span>
+                        <span class="pano-liste-rozet">@(d.DaysLeft == 0 ? "Bugün!" : $"{d.DaysLeft} gün")</span>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="pano-kart pano-kart-genis">
+        <header class="pano-kart-baslik">
+            <h2>Son eklenen yerler</h2>
+            <a href="/admin/yerler">Tümü →</a>
+        </header>
+        @if (Model.RecentPlaces.Count == 0)
+        {
+            <p class="admin-empty-inline">Henüz bir yer eklenmedi. <a href="/admin/yerler/yeni">İlk anı yerini ekle</a></p>
+        }
+        else
+        {
+            <div class="son-yerler">
+                @foreach (var place in Model.RecentPlaces)
+                {
+                    var kapak = place.Photos.OrderBy(p => p.SortOrder).FirstOrDefault();
+                    <a class="son-yer" href="/admin/yerler/@place.Id/duzenle">
+                        <span class="son-yer-gorsel">
+                            @if (kapak is not null)
+                            {
+                                <img src="/medya/fotograf/@kapak.Id" alt="" loading="lazy" />
+                            }
+                            else
+                            {
+                                <span>@(string.IsNullOrWhiteSpace(place.Emoji) ? "💗" : place.Emoji)</span>
+                            }
+                        </span>
+                        <span class="son-yer-yazi">
+                            <strong>@place.Name</strong>
+                            <small>@(place.VisitDate?.ToString("d MMMM yyyy", tr) ?? "Tarih yok") · @place.Photos.Count fotoğraf</small>
+                        </span>
+                    </a>
+                }
+            </div>
+        }
+    </section>
+</div>

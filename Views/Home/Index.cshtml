@@ -1,46 +1,166 @@
 @model LoveMemory.Models.HomeIndexViewModel
+@using LoveMemory.Services
 @{
     ViewData["Title"] = "Ana Sayfa";
+    var tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+
+    // "Nurgül&Tahsican" / "Nurgül & Tahsican" / "Nurgül ve Tahsican" → iki isim arasında kalp
+    var isimler = System.Text.RegularExpressions.Regex
+        .Split(Model.CoupleNames ?? string.Empty, @"\s*(?:&|\+|♥|\bve\b)\s*")
+        .Where(s => !string.IsNullOrWhiteSpace(s))
+        .Select(s => s.Trim())
+        .ToList();
+
+    // Birlikte geçen süre: yıl / ay / gün
+    int? yil = null, ay = null, gun = null;
+    if (Model.RelationshipStartDate is DateOnly baslangic)
+    {
+        var bugun = DateOnly.FromDateTime(IstanbulClock.Now);
+        if (bugun >= baslangic)
+        {
+            var aylar = (bugun.Year - baslangic.Year) * 12 + bugun.Month - baslangic.Month;
+            if (bugun.Day < baslangic.Day) aylar--;
+            var ara = baslangic.AddMonths(aylar);
+            yil = aylar / 12;
+            ay = aylar % 12;
+            gun = bugun.DayNumber - ara.DayNumber;
+        }
+    }
+
+    var fotolar = Model.PublicPhotos;
+    // İki sıra: fotoğrafları dönüşümlü dağıt (az fotoğraf varsa tek sıra)
+    var ikiSira = fotolar.Count >= 6;
+    var sira1 = ikiSira ? fotolar.Where((_, i) => i % 2 == 0).ToList() : fotolar;
+    var sira2 = ikiSira ? fotolar.Where((_, i) => i % 2 == 1).ToList() : new List<LoveMemory.Models.Photo>();
+    var egimler = new[] { -3.0, 2.0, -1.5, 3.0, -2.5, 1.5, -2.0, 2.5 };
 }
 
-<div class="home-hero">
-    <div class="floating-hearts" aria-hidden="true">
-        <span>💗</span><span>💞</span><span>💕</span><span>💖</span><span>💓</span>
-    </div>
+<div class="ana">
+    <!-- ================= KARŞILAMA ================= -->
+    <section class="kahraman">
+        <div class="kahraman-arka" aria-hidden="true">
+            @foreach (var (photo, i) in fotolar.Take(6).Select((p, i) => (p, i)))
+            {
+                <div class="kahraman-foto @(i == 0 ? "aktif" : "")" style="background-image:url('/medya/fotograf/@photo.Id')"></div>
+            }
+            <div class="kahraman-ortu"></div>
+            <div class="kahraman-isik isik-1"></div>
+            <div class="kahraman-isik isik-2"></div>
+        </div>
 
-    <h1 class="home-title">@Model.SiteTitle</h1>
-    @if (!string.IsNullOrWhiteSpace(Model.CoupleNames))
-    {
-        <p class="home-couple">@Model.CoupleNames</p>
-    }
+        <div class="ucan-kalpler" aria-hidden="true">
+            <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+        </div>
 
-    <p class="home-days">
-        Birlikte geçirdiğimiz gün: <strong>@Model.DaysTogether</strong> 💑
-    </p>
+        <div class="kahraman-ic">
+            <p class="kahraman-ust">Bir aşk hikâyesi</p>
+            <h1 class="kahraman-baslik">@Model.SiteTitle</h1>
 
-    <a class="home-cta" href="/giris">Anılarımıza gir 💌</a>
+            @if (isimler.Count >= 2)
+            {
+                <p class="kahraman-isimler">
+                    <span>@isimler[0]</span>
+                    <span class="isim-kalp" aria-label="ve">♥</span>
+                    <span>@string.Join(" & ", isimler.Skip(1))</span>
+                </p>
+            }
+            else if (isimler.Count == 1)
+            {
+                <p class="kahraman-isimler"><span>@isimler[0]</span></p>
+            }
+
+            @if (Model.DaysTogether > 0)
+            {
+                <div class="sayac-kart">
+                    <div class="sayac-ana">
+                        <span class="sayac-sayi" data-hedef="@Model.DaysTogether">@Model.DaysTogether.ToString("N0", tr)</span>
+                        <span class="sayac-etiket">gündür birlikte</span>
+                    </div>
+                    @if (yil is not null)
+                    {
+                        <div class="sayac-ayrinti">
+                            @if (yil > 0) { <span><strong>@yil</strong> yıl</span> }
+                            @if (ay > 0) { <span><strong>@ay</strong> ay</span> }
+                            <span><strong>@gun</strong> gün</span>
+                        </div>
+                    }
+                </div>
+            }
+
+            <a class="giris-btn" href="/giris">
+                <span class="giris-btn-parilti" aria-hidden="true"></span>
+                <span>Anılarımıza gir</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.4 2.5h1.8c.8-1.4 2.3-2.5 4.4-2.5 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+            </a>
+        </div>
+
+        @if (fotolar.Count > 0)
+        {
+            <a class="asagi-ok" href="#kareler" aria-label="Fotoğraflara in">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+        }
+    </section>
+
+    <!-- ================= AKAN GALERİ ================= -->
+    <section class="kareler" id="kareler">
+        <header class="kareler-baslik">
+            <p class="kareler-ust">Anılarımızdan</p>
+            <h2>Bizden Kareler</h2>
+        </header>
+
+        @if (fotolar.Count == 0)
+        {
+            <p class="kareler-bos">Henüz paylaşılan bir anı fotoğrafı yok, ama yakında… 💌</p>
+        }
+        else
+        {
+            var index = 0;
+            <div class="akis" data-akis>
+                @foreach (var (sira, yon) in new[] { (sira1, "sola"), (sira2, "saga") })
+                {
+                    if (sira.Count == 0) { continue; }
+                    <div class="akis-sira akis-@yon" data-yon="@yon">
+                        <div class="akis-serit">
+                            @foreach (var photo in sira)
+                            {
+                                var genelIndex = fotolar.IndexOf(photo);
+                                <figure class="kare" style="--egim:@(egimler[index++ % egimler.Length].ToString(System.Globalization.CultureInfo.InvariantCulture))deg"
+                                        data-index="@genelIndex" tabindex="0" role="button" aria-label="@(photo.Caption ?? "Fotoğrafı büyüt")">
+                                    <img src="/medya/fotograf/@photo.Id" alt="@(photo.Caption ?? Model.SiteTitle)" loading="lazy" draggable="false" />
+                                    @if (!string.IsNullOrWhiteSpace(photo.Caption))
+                                    {
+                                        <figcaption>@photo.Caption</figcaption>
+                                    }
+                                </figure>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </section>
+
+    <footer class="ana-alt">
+        <span>♥</span> Sevgiyle hazırlandı <span>♥</span>
+    </footer>
 </div>
 
-<section class="home-gallery">
-    @if (Model.PublicPhotos.Count == 0)
-    {
-        <p class="home-gallery-empty">Henüz paylaşılan bir anı fotoğrafı yok, ama yakında… 💌</p>
-    }
-    else
-    {
-        <div class="home-gallery-grid">
-            @foreach (var photo in Model.PublicPhotos)
-            {
-                <figure class="home-gallery-item">
-                    <img src="/medya/fotograf/@photo.Id" alt="@(photo.Caption ?? Model.SiteTitle)" loading="lazy" />
-                    @if (!string.IsNullOrWhiteSpace(photo.Caption))
-                    {
-                        <figcaption>@photo.Caption</figcaption>
-                    }
-                </figure>
-            }
-        </div>
-    }
-</section>
+<div class="lightbox-overlay" id="lightboxOverlay" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Kapat">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxOnceki" aria-label="Önceki fotoğraf">‹</button>
+    <img id="lightboxImg" src="" alt="" />
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxSonraki" aria-label="Sonraki fotoğraf">›</button>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
 
+<script type="application/json" id="kareVerisi">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+    fotolar.Select(p => new { url = $"/medya/fotograf/{p.Id}", caption = p.Caption })))</script>
+
+<link rel="stylesheet" href="~/css/galeri.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+
+@section Scripts {
+    <script src="~/js/galeri.js" asp-append-version="true"></script>
+    <script src="~/js/home.js" asp-append-version="true"></script>
+}

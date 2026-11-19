@@ -68,13 +68,15 @@ public class AuthController : Controller
         var claims = new List<Claim>
         {
             new(ClaimTypes.Name, "Misafir"),
-            new(ClaimTypes.Role, "Guest")
+            new(ClaimTypes.Role, "Guest"),
+            new(AppInstance.ClaimType, AppInstance.Id)
         };
         var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         await HttpContext.SignInAsync(
             CookieAuthenticationDefaults.AuthenticationScheme,
             new ClaimsPrincipal(identity),
-            new AuthenticationProperties { IsPersistent = true, ExpiresUtc = DateTimeOffset.UtcNow.AddDays(30) });
+            // Kalıcı değil: tarayıcı kapanınca biter. Uygulama yeniden başlayınca da geçersiz olur (Program.cs).
+            new AuthenticationProperties { IsPersistent = false, ExpiresUtc = DateTimeOffset.UtcNow.AddHours(12), AllowRefresh = false });
 
         return Json(new { success = true, redirectUrl = IsLocal(returnUrl) ? returnUrl : "/anilar" });
     }

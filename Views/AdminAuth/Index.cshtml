@@ -8,7 +8,9 @@
     <form class="admin-login-card" method="post" action="/admin/giris">
         @Html.AntiForgeryToken()
         <input type="hidden" name="returnUrl" value="@returnUrl" />
-        <h1>Admin Girişi</h1>
+        <div class="admin-login-kalp" aria-hidden="true">♥</div>
+        <h1>Hoş geldin</h1>
+        <p class="admin-login-alt">Anı Haritası yönetim paneline giriş yap</p>
 
         @if (!string.IsNullOrEmpty(error))
         {
