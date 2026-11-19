@@ -8,7 +8,16 @@
   --radius-soft: 1rem;
   --shadow-soft: 0 8px 24px rgba(138, 40, 70, 0.12);
 
+  --color-rose: #d9577c;
+  --color-rose-soft: #f3b6c8;
+  --color-blush: #fdeef2;
+  --glass-bg: rgba(255, 250, 247, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --shadow-float: 0 18px 50px -12px rgba(92, 24, 48, 0.35), 0 4px 14px rgba(92, 24, 48, 0.08);
+  --gradient-love: linear-gradient(135deg, #b8325a 0%, #8a2846 55%, #5c1830 100%);
+
   --font-heading: "Dancing Script", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-body: "Nunito", sans-serif;
 }
 

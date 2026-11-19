@@ -34,7 +34,8 @@ Aşamalar sırayla uygulanır. Her aşama sonunda `dotnet build` hatasız geçme
 - Sekmeli yapı (Harita / Sayaçlar / Mektuplar / Galeri), sabit müzik çalar alanı (placeholder), `fetch` ile JSON endpoint iskeleti. Sayfa değişiminde tam yenileme olmaz.
 
 ## 6. Harita Sekmesi
-- Leaflet + OSM, kalp şekilli özel marker, fotoğraf/tarih/not içeren modal, opsiyonel tarih sıralı "yolculuk çizgisi".
+- ~~Leaflet + OSM~~ → MapLibre GL + OpenFreeMap (temaya boyanmış vektör harita, 3D binalar). Tam ekran harita, fotoğraflı/emojili iğneler,
+  harita üzerinde slayt gösterisi, altında hikâye bölümü, zaman sıralı anı şeridi, tarih sıralı "yolculuk çizgisi" ve "yolculuğu oynat".
 - API: `GET /api/places`, `GET /api/places/{id}`.
 
 ## 7. Sayaçlar Sekmesi

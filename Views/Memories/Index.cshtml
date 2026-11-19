@@ -1,82 +1,200 @@
 @{
     ViewData["Title"] = "Anılarımız";
     var siteTitle = ViewBag.SiteTitle as string ?? "Anılarımız";
+    var coupleNames = ViewBag.CoupleNames as string;
+    var daysTogether = ViewBag.DaysTogether as int?;
 }
 
-<div class="memories-shell">
-    <header class="memories-header">
-        <h1>@siteTitle 💕</h1>
-        <form method="post" action="/cikis" class="memories-logout-form">
+<div class="anilar-app" id="anilarApp" data-aktif-sekme="harita">
+
+    <!-- Üstte yüzen cam menü -->
+    <header class="ust-menu">
+        <a class="ust-menu-marka" href="/anilar" aria-label="@siteTitle">
+            <span class="marka-kalp" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.4 2.5h1.8c.8-1.4 2.3-2.5 4.4-2.5 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+            </span>
+            <span class="marka-yazi">@siteTitle</span>
+        </a>
+
+        <nav class="sekmeler" role="tablist" aria-label="Bölümler">
+            <button type="button" class="memories-tab sekme active" data-tab="harita" role="tab" aria-selected="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+                <span>Harita</span>
+            </button>
+            <button type="button" class="memories-tab sekme" data-tab="sayaclar" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>
+                <span>Sayaçlar</span>
+            </button>
+            <button type="button" class="memories-tab sekme" data-tab="mektuplar" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+                <span>Mektuplar</span>
+            </button>
+            <button type="button" class="memories-tab sekme" data-tab="galeri" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m3.5 18 5.5-5 4 3.5 3-2.5 4.5 4"/></svg>
+                <span>Galeri</span>
+            </button>
+        </nav>
+
+        <form method="post" action="/cikis" class="ust-menu-cikis">
             @Html.AntiForgeryToken()
-            <button type="submit" class="memories-logout-btn">Çıkış</button>
+            <button type="submit" aria-label="Çıkış yap" title="Çıkış">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>
+            </button>
         </form>
     </header>
 
-    <nav class="memories-tabs" role="tablist">
-        <button type="button" class="memories-tab active" data-tab="harita" role="tab" aria-selected="true">🗺️ Harita</button>
-        <button type="button" class="memories-tab" data-tab="sayaclar" role="tab" aria-selected="false">⏳ Sayaçlar</button>
-        <button type="button" class="memories-tab" data-tab="mektuplar" role="tab" aria-selected="false">💌 Mektuplar</button>
-        <button type="button" class="memories-tab" data-tab="galeri" role="tab" aria-selected="false">🖼️ Galeri</button>
-    </nav>
-
     <main class="memories-content">
-        <section class="memories-panel memories-panel-map active" data-panel="harita">
-            <div class="harita-sahne">
-                <div id="haritaKutusu" class="harita-box"></div>
 
-                <div class="harita-ust-bar">
-                    <span class="harita-rozet" id="haritaSayac">💗 Anılarımız</span>
-                    <button type="button" class="harita-hepsi-btn" id="haritaHepsiniGoster" aria-label="Tüm anıları göster">🌍</button>
+        <!-- ================= HARİTA ================= -->
+        <section class="memories-panel panel-harita active" data-panel="harita">
+            <div class="harita-sahne" id="haritaSahne">
+                <div id="haritaKutusu" class="harita-kutusu" aria-label="Anılarımızın haritası"></div>
+                <div class="harita-vinyet" aria-hidden="true"></div>
+
+                <div class="harita-yukleniyor" id="haritaYukleniyor">
+                    <span class="yukleniyor-kalp" aria-hidden="true">♥</span>
+                    <span>Anılarımız yükleniyor…</span>
                 </div>
 
-                <p class="harita-bos" id="haritaBosDurum" hidden>Henüz bir yer eklenmedi, ama yakında… 🗺️</p>
+                <div class="harita-karsilama" id="haritaKarsilama">
+                    @if (!string.IsNullOrWhiteSpace(coupleNames))
+                    {
+                        <p class="karsilama-isimler">@coupleNames</p>
+                    }
+                    <h1 class="karsilama-baslik">Birlikte yazdığımız harita</h1>
+                    <p class="karsilama-alt">
+                        <span id="haritaOzet">Anılarımız yükleniyor…</span>
+                        @if (daysTogether is int gun)
+                        {
+                            <span class="karsilama-ayrac">·</span>
+                            <span><strong>@gun.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))</strong> gündür birlikte</span>
+                        }
+                    </p>
+                </div>
 
-                <article class="yer-kart" id="yerKart" aria-live="polite" hidden>
-                    <div class="yer-kart-tutamak" aria-hidden="true"></div>
-                    <button type="button" class="yer-kart-kapat" id="yerKartKapat" aria-label="Kapat">✕</button>
-                    <header class="yer-kart-baslik">
-                        <span class="yer-kart-emoji" id="yerKartEmoji"></span>
-                        <div>
-                            <h2 id="yerKartAd"></h2>
-                            <p class="yer-kart-tarih" id="yerKartTarih"></p>
-                        </div>
-                    </header>
-                    <div class="yer-kart-fotolar" id="yerKartFotolar"></div>
-                    <p class="yer-kart-not" id="yerKartNot"></p>
-                </article>
+                <div class="harita-araclar">
+                    <button type="button" class="harita-arac" id="haritaHepsiniGoster" title="Tüm anıları göster" aria-label="Tüm anıları göster">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+                    </button>
+                    <button type="button" class="harita-arac" id="haritaYolculuk" title="Yolculuğumuzu oynat" aria-label="Yolculuğumuzu oynat">
+                        <svg class="ikon-oynat" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
+                        <svg class="ikon-durdur" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+                    </button>
+                </div>
+
+                <p class="harita-bos" id="haritaBosDurum" hidden>
+                    <span class="harita-bos-emoji">🗺️</span>
+                    Henüz haritaya bir anı eklenmedi…<br />ama ilk iğne çok yakında batacak 💗
+                </p>
+
+                <!-- Zaman sırasına göre anı şeridi -->
+                <div class="ani-seridi" id="aniSeridi" role="list" aria-label="Anılarımız zaman sırasıyla"></div>
+
+            </div>
+
+            <!-- Seçilen anının hikâyesi (haritanın altında) -->
+            <section class="hikaye" id="hikaye" hidden aria-live="polite">
+                <div class="hikaye-suslemeler" aria-hidden="true">
+                    <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+                </div>
+                <div class="hikaye-ic">
+                    <button type="button" class="hikaye-geri" id="hikayeHaritayaDon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+                        Haritaya dön
+                    </button>
+
+                    <p class="hikaye-sira belir" id="hikayeSira"></p>
+                    <div class="hikaye-emoji belir" id="hikayeEmoji"></div>
+                    <h2 class="hikaye-baslik belir" id="hikayeBaslik"></h2>
+                    <p class="hikaye-tarih belir" id="hikayeTarih"></p>
+
+                    <article class="hikaye-mektup belir">
+                        <div class="mektup-mum" aria-hidden="true">♥</div>
+                        <div class="hikaye-not" id="hikayeNot"></div>
+                    </article>
+
+                    <div class="hikaye-polaroidler" id="hikayePolaroidler"></div>
+
+                    <nav class="hikaye-gezinme" aria-label="Diğer anılar">
+                        <button type="button" class="hikaye-gezinme-btn" id="hikayeOnceki">
+                            <span class="gezinme-ok">←</span>
+                            <span class="gezinme-yazi"><small>Önceki anı</small><strong id="hikayeOncekiAd"></strong></span>
+                        </button>
+                        <button type="button" class="hikaye-gezinme-btn sonraki" id="hikayeSonraki">
+                            <span class="gezinme-yazi"><small>Sonraki anı</small><strong id="hikayeSonrakiAd"></strong></span>
+                            <span class="gezinme-ok">→</span>
+                        </button>
+                    </nav>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= SAYAÇLAR ================= -->
+        <section class="memories-panel panel-icerik" data-panel="sayaclar" hidden>
+            <div class="panel-kap">
+                <header class="panel-baslik">
+                    <p class="panel-ust">Geri sayıyoruz</p>
+                    <h2>Özel Günlerimiz</h2>
+                </header>
+                <p class="sayac-birlikte" id="birlikteGunSayaci" hidden></p>
+                <div id="sayaclarKutusu" class="sayaclar-grid"></div>
+                <p class="memories-placeholder" id="sayaclarBosDurum" hidden>Henüz özel gün eklenmedi, ama yakında… 🎉</p>
             </div>
         </section>
-        <section class="memories-panel" data-panel="sayaclar" hidden>
-            <p class="sayac-birlikte" id="birlikteGunSayaci" hidden></p>
-            <div id="sayaclarKutusu" class="sayaclar-grid"></div>
-            <p class="memories-placeholder" id="sayaclarBosDurum" hidden>Henüz özel gün eklenmedi, ama yakında… 🎉</p>
+
+        <!-- ================= MEKTUPLAR ================= -->
+        <section class="memories-panel panel-icerik" data-panel="mektuplar" hidden>
+            <div class="panel-kap">
+                <header class="panel-baslik">
+                    <p class="panel-ust">Sana yazdıklarım</p>
+                    <h2>Mektuplarımız</h2>
+                </header>
+                <div id="mektuplarKutusu" class="mektuplar-grid"></div>
+                <p class="memories-placeholder" id="mektuplarBosDurum" hidden>Henüz mektup yok, ama yakında… 💌</p>
+            </div>
         </section>
-        <section class="memories-panel" data-panel="mektuplar" hidden>
-            <div id="mektuplarKutusu" class="mektuplar-grid"></div>
-            <p class="memories-placeholder" id="mektuplarBosDurum" hidden>Henüz mektup yok, ama yakında… 💌</p>
-        </section>
-        <section class="memories-panel" data-panel="galeri" hidden>
-            <div id="galeriKutusu" class="galeri-grid"></div>
-            <p class="memories-placeholder" id="galeriBosDurum" hidden>Henüz fotoğraf yok, ama yakında… 🖼️</p>
+
+        <!-- ================= GALERİ ================= -->
+        <section class="memories-panel panel-icerik" data-panel="galeri" hidden>
+            <div class="panel-kap">
+                <header class="panel-baslik">
+                    <p class="panel-ust">Kareler</p>
+                    <h2>Galerimiz</h2>
+                </header>
+                <div id="galeriKutusu" class="galeri-grid"></div>
+                <p class="memories-placeholder" id="galeriBosDurum" hidden>Henüz fotoğraf yok, ama yakında… 🖼️</p>
+            </div>
         </section>
     </main>
 </div>
 
+<!-- ================= MÜZİK ÇALAR (sabit, altta) ================= -->
 <div class="music-player" id="musicPlayer">
-    <div class="music-player-main">
-        <button type="button" class="music-player-toggle" id="musicToggle" aria-label="Çalma listesini aç/kapat">🎵</button>
-        <span class="music-player-title" id="musicTitle">Henüz şarkı yok 🎵</span>
-        <div class="music-player-controls">
-            <button type="button" id="musicPrev" aria-label="Önceki şarkı" disabled>⏮</button>
-            <button type="button" id="musicPlayPause" aria-label="Oynat/Duraklat" disabled>▶️</button>
-            <button type="button" id="musicNext" aria-label="Sonraki şarkı" disabled>⏭</button>
-        </div>
-    </div>
-    <div class="music-player-progress">
-        <div class="music-player-progress-bar" id="musicProgressBar"></div>
-    </div>
     <div class="music-player-playlist" id="musicPlaylist" hidden>
         <p class="memories-placeholder">Çalma listesi yakında…</p>
+    </div>
+    <div class="music-player-main">
+        <button type="button" class="music-player-toggle" id="musicToggle" aria-label="Çalma listesini aç/kapat" aria-expanded="false">
+            <span class="plak" aria-hidden="true"></span>
+        </button>
+        <div class="music-player-bilgi">
+            <span class="music-player-title" id="musicTitle">Henüz şarkı yok</span>
+            <div class="music-player-progress" role="slider" aria-label="Şarkı ilerlemesi">
+                <div class="music-player-progress-bar" id="musicProgressBar"></div>
+            </div>
+        </div>
+        <div class="music-player-controls">
+            <button type="button" id="musicPrev" aria-label="Önceki şarkı" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5.5v13L9 12l10-6.5z"/></svg>
+            </button>
+            <button type="button" id="musicPlayPause" class="music-play" aria-label="Oynat/Duraklat" disabled>
+                <svg class="ikon-oynat" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
+                <svg class="ikon-duraklat" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+            </button>
+            <button type="button" id="musicNext" aria-label="Sonraki şarkı" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5.5v13L15 12 5 5.5z"/></svg>
+            </button>
+        </div>
     </div>
 </div>
 
@@ -97,7 +215,7 @@
     <p class="lightbox-caption" id="lightboxCaption"></p>
 </div>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
 <link rel="stylesheet" href="~/css/anilar.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/harita.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/sayaclar.css" asp-append-version="true" />
@@ -105,7 +223,8 @@
 <link rel="stylesheet" href="~/css/galeri.css" asp-append-version="true" />
 
 @section Scripts {
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="~/js/harita-tema.js" asp-append-version="true"></script>
     <script src="~/js/anilar.js" asp-append-version="true"></script>
     <script src="~/js/harita.js" asp-append-version="true"></script>
     <script src="~/js/sayaclar.js" asp-append-version="true"></script>

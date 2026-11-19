@@ -72,12 +72,14 @@
         sarkiyiYukle(currentIndex - 1, { calistir: !audio.paused });
     }
 
+    const oynatici = document.getElementById('musicPlayer');
+
     audio.addEventListener('play', () => {
-        playPauseBtn.textContent = '⏸️';
+        oynatici.classList.add('caliyor');
     });
 
     audio.addEventListener('pause', () => {
-        playPauseBtn.textContent = '▶️';
+        oynatici.classList.remove('caliyor');
         durumKaydet();
     });
 
@@ -117,7 +119,7 @@
         }
 
         if (playlist.length === 0) {
-            baslikAlani.textContent = 'Henüz şarkı yok 🎵';
+            baslikAlani.textContent = 'Henüz şarkı yok';
             playlistKutu.innerHTML = '<p class="memories-placeholder">Çalma listesi yakında…</p>';
             return;
         }

@@ -1,4 +1,5 @@
 using LoveMemory.Data;
+using LoveMemory.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +22,14 @@ public class MemoriesController : Controller
     {
         var settings = await _db.Settings.FirstOrDefaultAsync();
         ViewBag.SiteTitle = settings?.SiteTitle ?? "Anılarımız";
+        ViewBag.CoupleNames = settings?.CoupleNames;
+
+        if (settings is not null && settings.RelationshipStartDate != default)
+        {
+            var bugun = DateOnly.FromDateTime(IstanbulClock.Now);
+            ViewBag.DaysTogether = Math.Max(0, bugun.DayNumber - settings.RelationshipStartDate.DayNumber);
+        }
+
         return View();
     }
 }

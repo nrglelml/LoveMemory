@@ -260,7 +260,8 @@
 }
 
 .admin-map {
-  height: 320px;
+  height: 380px;
+  overflow: hidden;
   border-radius: var(--radius-soft);
   margin: 0.5rem 0;
 }

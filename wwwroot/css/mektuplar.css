@@ -6,9 +6,10 @@
 
 .zarf-karti {
   background: linear-gradient(160deg, #fff, var(--color-cream));
-  border: 2px solid var(--color-powder-pink);
-  border-radius: var(--radius-soft);
-  padding: 1.5rem 1rem;
+  border: 1px solid rgba(247, 214, 224, 0.9);
+  border-radius: 1.4rem;
+  padding: 1.75rem 1rem;
+  box-shadow: 0 18px 40px -22px rgba(92, 24, 48, 0.45);
   text-align: center;
   cursor: pointer;
   transition: transform 0.2s ease;

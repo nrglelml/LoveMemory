@@ -11,7 +11,11 @@ builder.WebHost.ConfigureKestrel(options =>
 });
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    // Enlem/boylam gibi ondalık sayılar kültürden bağımsız okunsun (tr-TR'de "." binlik ayırıcı sayılıyordu)
+    options.ModelBinderProviders.Insert(0, new InvariantDoubleModelBinderProvider());
+});
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddSingleton<PinAttemptLimiter>();

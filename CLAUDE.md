@@ -8,8 +8,9 @@ Kullanıcıyla Türkçe konuş. Koddaki isimler (sınıf, metot, değişken) İn
 
 - ASP.NET Core 8 (mevcut proje; şablonu MVC mi Razor Pages mi, önce kontrol et ve ona uy)
 - Entity Framework Core 8 + SQL Server (geliştirmede LocalDB: `NURGUL\\SQLEXPRESS;Database=LoveMemoryDb;Trusted_Connection=True;TrustServerCertificate=True`)
-- Harita: **Leaflet + OpenStreetMap** (API anahtarı gerekmez, CDN'den yükle)
-- Ön yüz: sade HTML/CSS/JS. Gerekiyorsa küçük kütüphaneler (Leaflet, htmx) kullanılabilir. React/Angular gibi framework'ler **kullanma**.
+- Harita: **MapLibre GL + OpenFreeMap** (OpenStreetMap verisi, API anahtarı gerekmez, CDN'den yükle). Tema renkleri `wwwroot/js/harita-tema.js` içinde; iç kısım ve admin formu aynı temayı kullanır.
+  (Kullanıcı kararıyla Leaflet'ten geçildi. Beğenilmezse alternatif Google Maps — o durumda API anahtarı ve faturalandırma gerekir.)
+- Ön yüz: sade HTML/CSS/JS. Gerekiyorsa küçük kütüphaneler (MapLibre GL, htmx) kullanılabilir. React/Angular gibi framework'ler **kullanma**.
 - Kimlik doğrulama: Cookie Authentication. ASP.NET Identity kullanma, gereksiz ağır.
 - Şifre ve PIN hash'i: `Microsoft.AspNetCore.Identity.PasswordHasher<T>` (sadece hasher sınıfı)
 
@@ -52,7 +53,9 @@ Place silinince Photo'ları da silinir (cascade) ve fiziksel dosyalar temizlenir
 2. **PIN ekranı `/giris`**: Telefon kilit ekranı gibi 4 haneli tuş takımı, 4 nokta göstergesi.
    Yanlış girişte titreme animasyonu, doğru girişte kalp animasyonuyla iç kısma geçiş. Tuş takımı klavyeden de çalışmalı.
 3. **İç kısım `/anilar`** (Guest veya Admin, tek sayfa):
-   - **Harita sekmesi:** Leaflet haritasında her yer için özel kalp şeklinde işaretçi. İşaretçiye tıklayınca fotoğraf kaydırıcısı, tarih ve not bulunan bir kart ya da modal açılır.
+   - **Harita sekmesi:** Harita tam ekran (Snapchat haritası hissi). Her yer, kapak fotoğraflı/emojili yuvarlak bir iğneyle görünür.
+     İğneye tıklayınca harita oraya uçar, fotoğraflar haritanın üzerinde (konumun üstünde) hikâye tarzı otomatik bir slayt gösterisi olarak açılır.
+     Haritanın altında o anının "hikâyesi" belirir: başlık, tarih, mektup kâğıdında not, polaroid fotoğraflar, önceki/sonraki anı.
      İsteğe bağlı olarak yerler arasında tarih sırasına göre kesikli bir "yolculuk çizgisi" çizilir.
    - **Sayaçlar sekmesi:** Her SpecialDate için canlı geri sayım (gün, saat, dakika, saniye). `RepeatsYearly` ise bir sonraki yıl dönümünü hesaplar.
      Ayrıca "birlikte X gün" sayacı bulunur.

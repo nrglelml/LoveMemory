@@ -3,7 +3,9 @@
     ViewData["Title"] = Model.Id == 0 ? "Yeni Anı Yeri" : "Anı Yerini Düzenle";
     Layout = "_AdminLayout";
     var postUrl = Model.Id == 0 ? "/admin/yerler/yeni" : $"/admin/yerler/{Model.Id}/duzenle";
-    var haritaVarMi = Model.Latitude != 0 || Model.Longitude != 0;
+    // Bozuk kaydedilmiş (aralık dışı) koordinatlar "seçilmemiş" sayılır
+    var haritaVarMi = (Model.Latitude != 0 || Model.Longitude != 0)
+        && Math.Abs(Model.Latitude) <= 90 && Math.Abs(Model.Longitude) <= 180;
     var inv = System.Globalization.CultureInfo.InvariantCulture;
     var hazirEmojiler = new[] { "💗", "💕", "💋", "🥰", "☕", "🍕", "🍦", "🍷", "🎬", "🎡", "🎶", "🌊", "🏖️", "⛰️", "🌸", "🌙", "✈️", "🚗", "🏠", "🎂", "💍", "📸", "🛍️", "🐱" };
 }
@@ -31,7 +33,7 @@
 
     <div id="yerHarita" class="admin-map"></div>
     <p class="admin-hint" id="konumBilgi">
-        @(haritaVarMi ? "Konum seçildi ✔ Değiştirmek için haritada başka bir yere tıkla." : "Haritada bir yere tıklayarak konumu seç.")
+        @(haritaVarMi ? "Konum seçildi ✔ İğneyi sürükleyerek ya da haritaya tıklayarak değiştirebilirsin." : "Haritada bir yere tıklayarak konumu seç.")
     </p>
     <input type="hidden" name="Latitude" id="enlemInput" value="@Model.Latitude.ToString(inv)" />
     <input type="hidden" name="Longitude" id="boylamInput" value="@Model.Longitude.ToString(inv)" />
@@ -100,56 +102,70 @@
     </form>
 }
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
 
 @section Scripts {
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="~/js/harita-tema.js" asp-append-version="true"></script>
     <script>
         const baslangicEnlem = @Model.Latitude.ToString(inv);
         const baslangicBoylam = @Model.Longitude.ToString(inv);
         const haritaBaslangicVarMi = @(haritaVarMi ? "true" : "false");
 
-        const map = L.map('yerHarita').setView(
-            haritaBaslangicVarMi ? [baslangicEnlem, baslangicBoylam] : [39.0, 35.0],
-            haritaBaslangicVarMi ? 15 : 5
-        );
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; OpenStreetMap katkıda bulunanlar',
-            maxZoom: 19
-        }).addTo(map);
+        const tema = window.AniHaritaTema;
+        const map = new maplibregl.Map({
+            container: 'yerHarita',
+            style: tema.STIL_URL,
+            center: haritaBaslangicVarMi ? [baslangicBoylam, baslangicEnlem] : [35.2, 39.0],
+            zoom: haritaBaslangicVarMi ? 15 : 4.6,
+            attributionControl: { compact: true }
+        });
+        map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+        map.on('load', () => tema.uygula(map));
 
         const enlemInput = document.getElementById('enlemInput');
         const boylamInput = document.getElementById('boylamInput');
         const emojiInput = document.getElementById('Emoji');
         const konumBilgi = document.getElementById('konumBilgi');
 
-        // İşaretçi, seçilen emojiyi gösterir — iç kısımdaki haritada nasıl görüneceğinin önizlemesi
-        function emojiIkonu() {
-            const span = document.createElement('span');
-            span.className = 'admin-map-pin';
-            span.textContent = emojiInput.value.trim() || '💗';
-            return L.divIcon({ className: 'admin-map-pin-wrap', html: span, iconSize: [44, 44], iconAnchor: [22, 44] });
-        }
+        // İğne, seçilen emojiyi gösterir — iç kısımdaki haritada nasıl görüneceğinin önizlemesi. Sürüklenebilir.
+        const pinEl = document.createElement('span');
+        pinEl.className = 'admin-map-pin';
+        let marker = null;
 
-        let marker = haritaBaslangicVarMi
-            ? L.marker([baslangicEnlem, baslangicBoylam], { icon: emojiIkonu() }).addTo(map)
-            : null;
+        function konumYaz(lat, lng) {
+            enlemInput.value = lat.toFixed(7);
+            boylamInput.value = lng.toFixed(7);
+            konumBilgi.classList.remove('admin-error-text');
+            konumBilgi.textContent = 'Konum seçildi ✔ İğneyi sürükleyerek ya da haritaya tıklayarak değiştirebilirsin.';
+        }
 
         function konumSec(lat, lng) {
-            enlemInput.value = lat;
-            boylamInput.value = lng;
             if (marker) {
-                marker.setLatLng([lat, lng]);
+                marker.setLngLat([lng, lat]);
             } else {
-                marker = L.marker([lat, lng], { icon: emojiIkonu() }).addTo(map);
+                marker = new maplibregl.Marker({ element: pinEl, anchor: 'bottom', draggable: true })
+                    .setLngLat([lng, lat])
+                    .addTo(map);
+                marker.on('dragend', () => {
+                    const p = marker.getLngLat();
+                    konumYaz(p.lat, p.lng);
+                });
             }
-            konumBilgi.textContent = 'Konum seçildi ✔ Değiştirmek için haritada başka bir yere tıkla.';
+            konumYaz(lat, lng);
         }
 
-        map.on('click', (e) => konumSec(e.latlng.lat, e.latlng.lng));
+        if (haritaBaslangicVarMi) {
+            konumSec(baslangicEnlem, baslangicBoylam);
+        } else {
+            enlemInput.value = '';
+            boylamInput.value = '';
+        }
+
+        map.on('click', (e) => konumSec(e.lngLat.lat, e.lngLat.lng));
 
         function emojiGuncelle() {
-            marker?.setIcon(emojiIkonu());
+            pinEl.textContent = emojiInput.value.trim() || '💗';
             document.querySelectorAll('.admin-emoji-btn').forEach((b) => {
                 b.classList.toggle('secili', b.dataset.emoji === emojiInput.value.trim());
             });
@@ -167,7 +183,7 @@
         emojiGuncelle();
 
         document.getElementById('yerFormu').addEventListener('submit', (e) => {
-            if (!enlemInput.value || (Number(enlemInput.value) === 0 && Number(boylamInput.value) === 0)) {
+            if (!enlemInput.value || !boylamInput.value) {
                 e.preventDefault();
                 konumBilgi.textContent = '⚠️ Lütfen önce haritadan bir konum seç.';
                 konumBilgi.classList.add('admin-error-text');
@@ -216,7 +232,7 @@
                     item.addEventListener('click', () => {
                         const lat = parseFloat(sonuc.lat);
                         const lng = parseFloat(sonuc.lon);
-                        map.setView([lat, lng], 16);
+                        map.flyTo({ center: [lng, lat], zoom: 16, duration: 1500 });
                         konumSec(lat, lng);
                         sonucKutusu.innerHTML = '';
                     });
