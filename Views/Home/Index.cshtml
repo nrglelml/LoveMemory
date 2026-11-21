@@ -94,65 +94,16 @@
             </a>
         </div>
 
-        @if (fotolar.Count > 0)
-        {
-            <a class="asagi-ok" href="#kareler" aria-label="Fotoğraflara in">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </a>
-        }
+     
     </section>
 
-    <!-- ================= AKAN GALERİ ================= -->
-    <section class="kareler" id="kareler">
-        <header class="kareler-baslik">
-            <p class="kareler-ust">Anılarımızdan</p>
-            <h2>Bizden Kareler</h2>
-        </header>
-
-        @if (fotolar.Count == 0)
-        {
-            <p class="kareler-bos">Henüz paylaşılan bir anı fotoğrafı yok, ama yakında… 💌</p>
-        }
-        else
-        {
-            var index = 0;
-            <div class="akis" data-akis>
-                @foreach (var (sira, yon) in new[] { (sira1, "sola"), (sira2, "saga") })
-                {
-                    if (sira.Count == 0) { continue; }
-                    <div class="akis-sira akis-@yon" data-yon="@yon">
-                        <div class="akis-serit">
-                            @foreach (var photo in sira)
-                            {
-                                var genelIndex = fotolar.IndexOf(photo);
-                                <figure class="kare" style="--egim:@(egimler[index++ % egimler.Length].ToString(System.Globalization.CultureInfo.InvariantCulture))deg"
-                                        data-index="@genelIndex" tabindex="0" role="button" aria-label="@(photo.Caption ?? "Fotoğrafı büyüt")">
-                                    <img src="/medya/fotograf/@photo.Id" alt="@(photo.Caption ?? Model.SiteTitle)" loading="lazy" draggable="false" />
-                                    @if (!string.IsNullOrWhiteSpace(photo.Caption))
-                                    {
-                                        <figcaption>@photo.Caption</figcaption>
-                                    }
-                                </figure>
-                            }
-                        </div>
-                    </div>
-                }
-            </div>
-        }
-    </section>
+ 
 
     <footer class="ana-alt">
         <span>♥</span> Sevgiyle hazırlandı <span>♥</span>
     </footer>
 </div>
 
-<div class="lightbox-overlay" id="lightboxOverlay" hidden>
-    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Kapat">✕</button>
-    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxOnceki" aria-label="Önceki fotoğraf">‹</button>
-    <img id="lightboxImg" src="" alt="" />
-    <button type="button" class="lightbox-nav lightbox-next" id="lightboxSonraki" aria-label="Sonraki fotoğraf">›</button>
-    <p class="lightbox-caption" id="lightboxCaption"></p>
-</div>
 
 <script type="application/json" id="kareVerisi">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(
     fotolar.Select(p => new { url = $"/medya/fotograf/{p.Id}", caption = p.Caption })))</script>
